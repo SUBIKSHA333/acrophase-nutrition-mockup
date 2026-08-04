@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acrophase — Nutrition</title>
+
+<!-- Google Analytics (GA4) — Measurement ID: G-W1K41YH49P (Acrophase Nutrition App property).
+     Once this file is hosted (e.g. GitHub Pages), the GA4 dashboard will start
+     showing page visits, time on page, and clicks. This does NOT track what
+     athletes actually type into forms — only their navigation/click behavior. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W1K41YH49P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W1K41YH49P');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2A3D; --teal:#10767A; --teal-light:#E4F2F1; --lime:#C7E36B;
+    --sand:#F6F2E9; --card:#FFFFFF; --coral:#FF6B4A; --slate:#4B5A63;
+    --line:#E4DFD1; --radius:14px; --text:#0B2A3D;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--sand);color:var(--text);font-family:'Inter',sans-serif;}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:60;flex-wrap:wrap;gap:10px;}
+  @media (max-width:820px){
+    .topbar{flex-direction:column;align-items:stretch;padding:12px 14px;}
+    .topbar .brand{order:1;}
+    .topbar .roleSwitch{order:2;justify-content:space-between;}
+    .topbar .navlinks{order:3;width:100%;border-radius:14px;}
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:17px;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--lime);}
+  .navlinks{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:999px;flex-wrap:wrap;}
+  .navlinks button{border:none;background:transparent;color:#cfe0e0;padding:7px 13px;border-radius:999px;font-family:'Inter';font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap;}
+  .navlinks button.active{background:var(--lime);color:var(--ink);}
+  .roleSwitch{display:flex;align-items:center;gap:10px;}
+  .roleSwitch select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:7px 10px;font-family:'Inter';font-size:12.5px;}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:26px 20px 80px;}
+  .view{display:none;animation:fade .2s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .pagehead{margin-bottom:20px;}
+  .eyebrow{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;}
+  .pagehead h1{font-size:24px;margin:0 0 4px;}
+  .pagehead p{margin:0;color:var(--slate);font-size:13.5px;}
+
+  .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  @media (max-width:820px){.grid,.grid3{grid-template-columns:1fr;}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;}
+  .card h3{margin:0 0 12px;font-size:14.5px;}
+  .card h4{margin:16px 0 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--slate);font-family:'IBM Plex Mono';}
+
+  .subtabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1.5px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .subtabs::-webkit-scrollbar{display:none;}
+  .subtabs button{border:none;background:none;padding:9px 4px;margin-right:18px;font-family:'Inter';font-weight:600;font-size:13px;color:var(--slate);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1.5px;white-space:nowrap;flex-shrink:0;}
+  .subtabs button.active{color:var(--text);border-bottom-color:var(--teal);}
+  .subview{display:none;} .subview.active{display:block;}
+
+  .readiness{display:flex;align-items:center;gap:16px;}
+  .ring{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:conic-gradient(var(--lime) 0% 78%, #EEEAD9 78% 100%);position:relative;}
+  .ring::after{content:"";position:absolute;width:60px;height:60px;background:var(--card);border-radius:50%;}
+  .ring span{position:relative;font-family:'Space Grotesk';font-weight:700;font-size:18px;z-index:1;}
+  .status-pill{display:inline-flex;align-items:center;gap:6px;background:var(--teal-light);color:var(--teal);font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;margin-top:6px;}
+  .status-pill .d{width:7px;height:7px;border-radius:50%;background:var(--teal);}
+
+  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;}
+  .row:last-child{border-bottom:none;}
+  .row .lbl{color:var(--slate);} .row .val{font-weight:600;text-align:right;}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-family:'Inter';font-weight:600;font-size:13px;cursor:pointer;}
+  .btn.secondary{background:transparent;color:var(--text);border:1.5px solid var(--line);}
+  .btn.coral{background:var(--coral);} .btn.ghost{background:var(--teal-light);color:var(--teal);}
+  .btn.sm{padding:7px 12px;font-size:12px;}
+  .btn:hover{opacity:.9;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+
+  .field{margin-bottom:15px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+  .field .hint{font-size:11px;color:var(--slate);font-weight:400;margin-top:4px;}
+  select,input[type=text],input[type=date],input[type=file],textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;font-family:'Inter';font-size:13px;background:var(--card);}
+  textarea{resize:vertical;min-height:70px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{border:1.5px solid var(--line);padding:7px 13px;border-radius:999px;font-size:12.5px;cursor:pointer;background:var(--card);}
+  .chip.sel{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .tag-required{color:var(--coral);font-weight:700;}
+  .tag-optional{color:var(--slate);font-weight:500;font-size:10.5px;text-transform:uppercase;background:#EEEAD9;padding:2px 7px;border-radius:5px;margin-left:6px;}
+  .progressbar{height:6px;background:#EEEAD9;border-radius:99px;overflow:hidden;margin-bottom:22px;}
+  .progressbar .fill{height:100%;background:var(--teal);}
+
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .slot{border:1.5px solid var(--line);border-radius:9px;padding:11px;text-align:center;font-size:12.5px;font-weight:600;cursor:pointer;background:var(--card);}
+  .slot.sel{background:var(--teal);color:#fff;border-color:var(--teal);}
+  .slot.taken{opacity:.35;text-decoration:line-through;cursor:not-allowed;}
+
+  .plan-item{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);}
+  .plan-item:last-child{border-bottom:none;}
+  .plan-item .meal{font-weight:700;font-size:13px;} .plan-item .detail{color:var(--slate);font-size:12.5px;margin-top:3px;}
+  .badge{font-family:'IBM Plex Mono';font-size:10px;background:var(--teal-light);color:var(--teal);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+
+  .chatlog{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;padding:4px 2px;}
+  .msg{max-width:75%;padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.4;}
+  .msg.in{background:var(--teal-light);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px;}
+  .msg.out{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+  .msg .t{display:block;font-size:9.5px;opacity:.6;margin-top:4px;}
+  .composer{display:flex;gap:8px;margin-top:12px;}
+  .composer input{flex:1;}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tablewrap table,.tablewrap .mini-table{min-width:560px;}
+  th{text-align:left;color:var(--slate);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono';padding:0 12px 10px;}
+  td{padding:11px 12px;background:var(--card);vertical-align:middle;}
+  tr td:first-child{border-radius:9px 0 0 9px;} tr td:last-child{border-radius:0 9px 9px 0;}
+  tbody tr{border-bottom:6px solid var(--sand);cursor:pointer;}
+  .flag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;white-space:nowrap;}
+  .flag.red{background:#FFEAE4;color:var(--coral);} .flag.green{background:var(--teal-light);color:var(--teal);} .flag.amber{background:#FFF3D6;color:#B8860B;}
+
+  .doclist{display:flex;flex-direction:column;gap:8px;}
+  .doc{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:12.5px;}
+  .doc.withdesc{flex-direction:column;align-items:stretch;}
+  .doc.withdesc .toprow{display:flex;justify-content:space-between;align-items:center;width:100%;}
+  .doc.withdesc .docdesc{margin-top:5px;font-size:11.5px;color:var(--slate);line-height:1.4;}
+  .doc .name{font-weight:600;display:flex;align-items:center;gap:8px;}
+  .doc .icon{width:28px;height:28px;border-radius:7px;background:var(--teal-light);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+
+  .notice{display:flex;gap:10px;align-items:flex-start;background:#FFF3D6;border:1px solid #F0D98C;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#7A5D00;margin-bottom:16px;}
+  .notice.info{background:var(--teal-light);border-color:#B7DEDD;color:var(--teal);}
+  .notice.coral{background:#FFEAE4;border-color:#FFC9BB;color:#B5432A;}
+
+  .mini-table{width:100%;border-collapse:collapse;font-size:12px;}
+  .mini-table th,.mini-table td{border:1px solid var(--line);padding:7px 8px;text-align:left;}
+  .mini-table th{background:var(--sand);font-family:'IBM Plex Mono';font-size:10px;text-transform:uppercase;}
+
+  .mealgroup{border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .mealgroup summary{padding:13px 16px;font-weight:700;font-size:13.5px;cursor:pointer;background:var(--sand);list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  .mealgroup summary::-webkit-details-marker{display:none;}
+  .mealgroup summary::after{content:"+";font-size:16px;color:var(--teal);}
+  .mealgroup[open] summary::after{content:"–";}
+  .mealgroup .body{padding:4px 16px 14px;}
+  .mealopt{padding:10px 0;border-top:1px solid var(--line);}
+  .mealopt:first-child{border-top:none;}
+  .mealopt .optname{font-weight:700;font-size:13px;margin-bottom:4px;}
+  .mealopt .optqty{font-size:12.5px;color:var(--slate);line-height:1.5;}
+  .mealopt .optremark{font-size:11.5px;color:var(--teal);font-style:italic;margin-top:4px;}
+  .profileline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:13px;}
+  .profileline .pl{color:var(--slate);font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-family:'IBM Plex Mono';}
+  @media (max-width:820px){.profileline{grid-template-columns:1fr 1fr;}}
+  footer.note{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--slate);font-size:11.5px;}
+
+  /* Login overlay */
+  #loginOverlay{position:fixed;inset:0;background:var(--sand);z-index:500;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .loginBox{max-width:520px;width:100%;text-align:center;}
+  .loginBox .brand2{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:20px;margin-bottom:6px;color:var(--text);}
+  .loginBox .brand2 .dot{width:11px;height:11px;border-radius:50%;background:var(--teal);}
+  .loginBox p.sub{color:var(--slate);font-size:13.5px;margin:0 0 28px;}
+  @media (max-width:480px){
+    .doc.withdesc .toprow{flex-direction:column;align-items:flex-start;gap:6px;}
+    .doc.withdesc .badge{white-space:normal;}
+    .navlinks button{padding:7px 10px;font-size:11.5px;}
+  }
+  .athleteGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+  .athleteCard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;}
+  .athleteCard:hover{border-color:var(--teal);}
+  .athleteCard .av{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-weight:700;font-size:12px;flex-shrink:0;}
+  .athleteCard .nm{font-weight:600;font-size:13px;color:var(--text);}
+  .athleteCard .sp{font-size:11px;color:var(--slate);}
+  .backlink{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--slate);cursor:pointer;text-decoration:underline;}
+  .langSwitch{display:flex;gap:3px;background:rgba(255,255,255,.08);padding:3px;border-radius:8px;}
+  .langBtn{border:none;background:transparent;color:#cfe0e0;padding:6px 10px;border-radius:6px;font-family:'Inter';font-weight:700;font-size:12px;cursor:pointer;}
+  .langBtn.active{background:var(--lime);color:var(--ink);}
+  .navlinks button.navstar{background:rgba(199,227,107,.18);}
+  /* Bigger touch targets for younger / accessibility-first users */
+  .chip{padding:10px 16px;font-size:13.5px;min-height:40px;display:inline-flex;align-items:center;}
+  .btn{padding:12px 20px;font-size:14px;min-height:44px;}
+  .btn.sm{padding:8px 13px;font-size:12.5px;min-height:36px;}
+  .sectiondesc{background:var(--teal-light);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--teal);margin-bottom:14px;}
+  .speakFab{position:fixed;bottom:22px;right:22px;display:none;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:var(--coral);color:#fff;border:none;font-size:19px;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;z-index:600;animation:speakPulse 2.4s infinite;}
+  .speakFab .speakFabLabel{font-family:'Inter';font-weight:700;font-size:14px;}
+  @keyframes speakPulse{
+    0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.28), 0 0 0 0 rgba(255,107,74,.5);}
+    50%{box-shadow:0 8px 24px rgba(0,0,0,.28), 0 0 0 10px rgba(255,107,74,0);}
+  }
+  @media (max-width:520px){ .speakFab{padding:14px;} .speakFab .speakFabLabel{display:none;} }
+
+  .mascotFab{position:fixed;bottom:14px;right:14px;display:none;flex-direction:column;align-items:center;cursor:pointer;z-index:600;}
+  .mascotFab .bubble{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--text);margin-bottom:6px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;max-width:180px;white-space:normal;text-align:center;}
+  .mascotFab .bubble.bubblePop{animation:bubblePopIn .35s ease;}
+  @keyframes bubblePopIn{0%{transform:scale(.6);opacity:0;}60%{transform:scale(1.08);opacity:1;}100%{transform:scale(1);}}
+  .mascotFab .charWrap{width:76px;height:76px;border-radius:50%;background:linear-gradient(160deg,var(--lime),var(--teal));box-shadow:0 8px 22px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:mascotIdle 2.6s ease-in-out infinite;}
+  .mascotFab.talking .charWrap{animation:mascotTalkBounce .35s ease-in-out infinite;}
+  @keyframes mascotIdle{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-5px) rotate(-2deg);}}
+  @keyframes mascotTalkBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+  .mascotFab .mouth{transform-origin:center;transition:transform .1s;}
+  .mascotFab.talking .mouth{animation:mascotMouth .28s steps(1) infinite;}
+  @keyframes mascotMouth{0%,100%{transform:scaleY(1);}50%{transform:scaleY(2.4);}}
+  .mascotFab .eye{animation:mascotBlink 4s infinite;}
+  @keyframes mascotBlink{0%,96%,100%{transform:scaleY(1);}98%{transform:scaleY(0.1);}}
+  .speakBtn{border:none;background:var(--teal-light);color:var(--teal);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;margin-left:8px;vertical-align:middle;}
+  .speakBtn:hover{background:var(--teal);color:#fff;}
+  .simpleBanner{background:#FFF3D6;border:1px solid #F0D98C;border-radius:10px;padding:12px 14px;font-size:13px;color:#7A5D00;margin-bottom:16px;}
+  /* Simple mode — applied for youngest age band (10–13) */
+  body.simple-mode{font-size:15px;}
+  body.simple-mode .chip{font-size:15px;padding:13px 18px;min-height:48px;}
+  body.simple-mode .btn{font-size:15.5px;padding:14px 22px;min-height:50px;}
+  body.simple-mode h1{font-size:28px;}
+  body.simple-mode h3{font-size:17px;}
+  body.simple-mode .card{padding:22px;}
+  .authTabs{display:flex;gap:4px;background:var(--sand);padding:4px;border-radius:999px;margin-bottom:20px;}
+  .authTab{flex:1;border:none;background:transparent;padding:9px;border-radius:999px;font-family:'Inter';font-weight:600;font-size:13px;color:var(--slate);cursor:pointer;}
+  .authTab.active{background:var(--ink);color:#fff;}
+  .authForm{text-align:left;}
+
+  /* Blocking popup modal */
+  .modalBackdrop{position:fixed;inset:0;background:rgba(11,42,61,.55);z-index:800;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modalBox{background:var(--card);border-radius:16px;padding:26px;max-width:380px;width:100%;text-align:center;}
+  .modalBox .micon{width:48px;height:48px;border-radius:50%;background:#FFEAE4;color:var(--coral);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;}
+  .modalBox h4{margin:0 0 8px;font-family:'Space Grotesk';font-size:16px;}
+  .modalBox p{margin:0 0 16px;font-size:13px;color:var(--slate);line-height:1.5;}
+  .modalBox ul{text-align:left;margin:0 0 18px;padding-left:20px;font-size:13px;color:var(--ink);}
+  .modalBox ul li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<div id="loginOverlay">
+  <div class="loginBox">
+    <div class="brand2"><span class="dot"></span> ACROPHASE · Nutrition</div>
+    <p class="sub">Sign in to continue, or create an account to get started.</p>
+
+    <div id="athleteStep" style="display:block;">
+      <div class="authTabs">
+        <button class="authTab active" id="signinTabBtn" onclick="switchAuthTab('signin')">Sign In</button>
+        <button class="authTab" id="signupTabBtn" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="signinForm" class="authForm">
+        <div class="field" style="text-align:left;"><label>Email</label><input type="text" id="siEmail" placeholder="you@email.com"></div>
+        <div class="field" style="text-align:left;"><label>Password</label><input type="password" id="siPass" placeholder="••••••••"></div>
+        <button class="btn" style="width:100%;justify-content:center;" onclick="doSignIn()">Sign In</button>
+        <p class="hint" style="margin-top:12px;">Demo only: an email containing "khushi" signs you in as the Nutritionist; any other email signs you in as the Athlete. In production this is looked up from the account, not guessed from the email text.</p>
+      </div>
+
+      <div id="signupForm" class="authForm" style="display:none;">
+        <div class="field" style="text-align:left;"><label>Full name</label><input type="text" id="suName" placeholder="Your name"></div>
+        <div class="field" style="text-align:left;"><label>Email</label><input type="text" id="suEmail" placeholder="you@email.com"></div>
+        <div class="field" style="text-align:left;"><label>Password</label><input type="password" id="suPass" placeholder="Create a password"></div>
+        <button class="btn" style="width:100%;justify-content:center;" onclick="doSignUp()">Create Account</button>
+        <p class="hint" style="margin-top:12px;">Sign-up creates an Athlete account. Nutritionist accounts are set up by the Acrophase team.</p>
+      </div>
+    </div>
+
+    <div id="onboardStep" style="display:none;text-align:left;">
+      <p class="sub" style="text-align:center;" id="onboardWelcome">Just a few quick questions so we can set the app up right for you.</p>
+
+      <div class="field"><label>1. How old are you?</label>
+        <div class="chips">
+          <div class="chip" data-group="ageband">10–13</div>
+          <div class="chip" data-group="ageband">14–17</div>
+          <div class="chip sel" data-group="ageband">18–24</div>
+          <div class="chip" data-group="ageband">25–30</div>
+        </div>
+      </div>
+
+      <div class="field"><label>2. Which language would you like?</label>
+        <div class="chips">
+          <div class="chip sel" data-group="onboardlang" data-val="en">English</div>
+          <div class="chip" data-group="onboardlang" data-val="hi">हिंदी</div>
+          <div class="chip" data-group="onboardlang" data-val="ta">தமிழ்</div>
+        </div>
+      </div>
+
+      <div class="field"><label>3. Are you a para-athlete?</label>
+        <div class="chips">
+          <div class="chip" data-group="paraathlete">Yes</div>
+          <div class="chip sel" data-group="paraathlete">No</div>
+        </div>
+      </div>
+
+      <button class="btn" style="width:100%;justify-content:center;" onclick="finishOnboarding()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modalBackdrop" id="bookingBlockModal">
+  <div class="modalBox">
+    <div class="micon">!</div>
+    <h4>Can't book yet</h4>
+    <p>Please complete the following before booking a consultation:</p>
+    <ul id="bookingBlockList"></ul>
+    <button class="btn" style="width:100%;justify-content:center;" onclick="closeBookingBlock()">Got it</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> ACROPHASE · Nutrition</div>
+  <div class="navlinks" id="nav">
+    <button data-view="home" class="active" data-i18n="nav_home">Home</button>
+    <button data-view="assess" data-i18n="nav_assess">Pre-Assessment</button>
+    <button data-view="training" data-i18n="nav_training">Training Plan</button>
+    <button data-view="recall" data-i18n="nav_recall">Dietary Recall</button>
+    <button data-view="book" data-i18n="nav_book">Book</button>
+    <button data-view="plan" class="navstar" data-i18n="nav_plan">⭐ Diet Plan</button>
+    <button data-view="messages" data-i18n="nav_messages">Messages</button>
+    <button data-view="nutri" data-i18n="nav_nutri">Nutritionist Console</button>
+  </div>
+  <div class="roleSwitch">
+    <div class="langSwitch">
+      <button class="langBtn active" onclick="setLang('en')" data-lang="en">EN</button>
+      <button class="langBtn" onclick="setLang('hi')" data-lang="hi">हिं</button>
+      <button class="langBtn" onclick="setLang('ta')" data-lang="ta">த</button>
+    </div>
+    <span class="mono" id="whoami" style="font-size:12px;color:#cfe0e0;">Athlete: Meera R.</span>
+    <div class="avatar mono" id="avatarInit">MR</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HOME -->
+  <div class="view active" id="home">
+    <div id="youngUserBanner" style="display:none;" class="notice info">👋 Simple mode is on, bigger buttons and easier text, since you told us you're younger. You can also tap 🔊 on any page to have it read aloud.</div>
+    <div class="pagehead">
+      <div class="eyebrow" data-i18n="home_eyebrow">Athlete dashboard</div>
+      <h1 id="homeHeadingText"><span data-i18n="home_greeting">Good morning</span>, <span id="homeAthleteName">Meera</span></h1>
+      <p id="homeSubText" data-i18n="home_sub">Here's where your nutrition stands today.</p>
+    </div>
+
+    <div class="card">
+      <h3>Upcoming consultation</h3>
+      <div class="row"><span class="lbl">Nutritionist</span><span class="val">Khushi Bihani</span></div>
+      <div class="row"><span class="lbl">Date</span><span class="val">Fri, 24 Jul, 5:30 PM</span></div>
+      <div class="row"><span class="lbl">Booked via</span><span class="val">Calendly</span></div>
+      <div class="row"><span class="lbl">Pre-assessment</span><span class="val" style="color:var(--coral);">Not submitted</span></div>
+      <button class="btn coral" style="margin-top:14px;width:100%;justify-content:center;" onclick="showView('assess')" data-i18n="btn_complete_assess">Complete pre-assessment</button>
+    </div>
+    <div class="card">
+      <h3>Recommended documents for this consultation</h3>
+      <div class="doclist">
+        <div class="doc withdesc"><div class="toprow"><span class="name"><span class="icon">W</span>Weekly Training Plan</span><span class="badge">Recommended · updates every consult</span></div><div class="docdesc">Your training schedule for the week, session timings, duration, and type of training.</div></div>
+        <div class="doc withdesc"><div class="toprow"><span class="name"><span class="icon">D</span>24-Hour Dietary Recall</span><span class="badge">Recommended</span></div><div class="docdesc">Everything you ate and drank in the last 24 hours, with approximate quantities and timings.</div></div>
+        <div class="doc withdesc"><div class="toprow"><span class="name"><span class="icon">B</span>Recent Blood Reports</span><span class="badge">Recommended · or via assessment team</span></div><div class="docdesc">Only your most recent blood report is needed, if you have one or your nutritionist has asked for it.</div></div>
+        <div class="doc withdesc"><div class="toprow"><span class="name"><span class="icon">C</span>BCA Data</span><span class="badge">Recommended</span></div><div class="docdesc">Your body composition analysis (muscle, fat, water %).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSESSMENT -->
+  <div class="view" id="assess">
+    <div class="pagehead">
+      <div class="eyebrow" data-i18n="assess_eyebrow">Mandatory · gates booking</div>
+      <h1 data-i18n="assess_title">Nutrition Pre-Consultation Assessment</h1>
+      <p data-i18n="assess_sub">You cannot book a slot until this is submitted.</p>
+    </div>
+    <div class="progressbar"><div class="fill" style="width:20%;"></div></div>
+    <div class="subtabs" id="assessTabs">
+      <button class="active" data-sub="a1">1. Sport &amp; Goals</button>
+      <button data-sub="a2">2. Dietary Habits</button>
+      <button data-sub="a3">3. Health &amp; Supplements</button>
+      <button data-sub="a4">4. Para-Athlete</button>
+      <button data-sub="a5">5. Motivation</button>
+    </div>
+
+    <div class="subview active" id="a1">
+      <div class="card">
+        <h3 data-i18n="s1_title">Section 1 — Sport, training &amp; goals</h3>
+        <div class="sectiondesc" data-i18n="s1_desc">This section tells us about your sport and what you want to achieve.</div>
+        <div class="field"><label><span data-i18n="q_sport_label">Sport(s) and years played</span> <span class="tag-required">*</span></label><input type="text" value="Badminton — 6 years"></div>
+        <div class="field"><label><span data-i18n="q_hours_label">Average training hours per day</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip" data-group="hours" data-i18n="q_hours_lt1">Less than 1 hour</div>
+            <div class="chip" data-group="hours" data-i18n="q_hours_12">1–2 hours</div>
+            <div class="chip sel" data-group="hours" data-i18n="q_hours_24">2–4 hours</div>
+            <div class="chip" data-group="hours" data-i18n="q_hours_gt4">More than 4 hours</div>
+          </div>
+        </div>
+        <div class="field"><label><span data-i18n="q_energy_label">Energy levels during training</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip" data-group="energy" data-i18n="q_energy_low">Often fatigued</div>
+            <div class="chip sel" data-group="energy" data-i18n="q_energy_tired">Occasionally tired</div>
+            <div class="chip" data-group="energy" data-i18n="q_energy_high">Energized throughout</div>
+          </div>
+        </div>
+        <div class="field"><label><span data-i18n="q_intensity_label">Average training intensity</span></label>
+          <div class="chips">
+            <div class="chip" data-group="intensity" data-i18n="q_intensity_low">Low</div>
+            <div class="chip" data-group="intensity" data-i18n="q_intensity_mod">Moderate</div>
+            <div class="chip sel" data-group="intensity" data-i18n="q_intensity_high">High</div>
+            <div class="chip" data-group="intensity" data-i18n="q_intensity_vhigh">Very high</div>
+          </div>
+        </div>
+        <div class="field"><label><span data-i18n="q_goal_label">Primary goal right now</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip sel" data-i18n="q_goal_recovery">Faster recovery between sessions</div>
+            <div class="chip" data-i18n="q_goal_energy">Boosting energy for long sessions</div>
+            <div class="chip" data-i18n="q_goal_nerves">Managing match-day nerves/digestion</div>
+            <div class="chip" data-i18n="q_goal_balance">Balancing school &amp; sports energy</div>
+            <div class="chip" data-i18n="q_goal_period">Managing period cycle</div>
+            <div class="chip" data-i18n="q_goal_lean">Lean muscle / body fat management</div>
+            <div class="chip" data-i18n="q_goal_other">Other</div>
+          </div>
+        </div>
+        <button class="btn secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="document.getElementById('assessTabs').querySelector('[data-sub=a2]').click()" data-i18n="btn_next_section">Next section →</button>
+      </div>
+    </div>
+
+    <div class="subview" id="a2">
+      <div class="card">
+        <h3 data-i18n="s2_title">Section 2 — Dietary habits &amp; food environment</h3>
+        <div class="sectiondesc" data-i18n="s2_desc">This tells us the type of food you eat.</div>
+        <div class="field"><label><span data-i18n="q_dietpref_label">Primary dietary preference</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip" data-i18n="q_diet_veg">Pure Veg</div><div class="chip sel" data-i18n="q_diet_vegegg">Veg + Eggs</div><div class="chip" data-i18n="q_diet_nonveg">Non-Veg</div>
+            <div class="chip" data-i18n="q_diet_vegan">Vegan</div><div class="chip" data-i18n="q_diet_regional">Regional/specific restrictions (e.g. Jain)</div>
+          </div>
+        </div>
+        <div class="field"><label><span data-i18n="q_mealsource_label">Where do most daily meals come from?</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip sel" data-group="mealsource" data-i18n="q_ms_hostel">Hostel / Sports Academy Mess</div>
+            <div class="chip" data-group="mealsource" data-i18n="q_ms_home">Home-cooked food</div>
+            <div class="chip" data-group="mealsource" data-i18n="q_ms_outside">Frequent outside food / delivery</div>
+          </div>
+        </div>
+        <button class="btn secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="document.getElementById('assessTabs').querySelector('[data-sub=a3]').click()" data-i18n="btn_next_section">Next section →</button>
+      </div>
+    </div>
+
+    <div class="subview" id="a3">
+      <div class="card">
+        <h3 data-i18n="s3_title">Section 3 — Health, medical history &amp; supplements</h3>
+        <div class="sectiondesc" data-i18n="s3_desc">Safety First: Tell us about your allergies, medical history, and daily supplements.</div>
+        <div class="field"><label><span data-i18n="q_allergy_label">Known food allergies or medical conditions</span></label>
+          <div class="chips">
+            <div class="chip sel" data-group="allergy" data-i18n="q_allergy_none">None</div>
+            <div class="chip" data-group="allergy" data-i18n="q_allergy_dairy">Dairy / Lactose intolerance</div>
+            <div class="chip" data-group="allergy" data-i18n="q_allergy_nuts">Nuts / Peanuts</div>
+            <div class="chip" data-group="allergy" data-i18n="q_allergy_gluten">Gluten / Wheat sensitivity</div>
+            <div class="chip" data-group="allergy" data-i18n="q_allergy_medical">Medical condition (Asthma, Diabetes, Thyroid)</div>
+          </div>
+        </div>
+        <div class="field"><label><span data-i18n="q_gi_label">Digestive (GI) symptoms frequently experienced</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip sel" data-group="gi" data-i18n="q_gi_none">None</div>
+            <div class="chip" data-group="gi" data-i18n="q_gi_diarrhoea">Diarrhoea</div>
+            <div class="chip" data-group="gi" data-i18n="q_gi_constipation">Constipation</div>
+            <div class="chip" data-group="gi" data-i18n="q_gi_nausea">Nausea</div>
+            <div class="chip" data-group="gi" data-i18n="q_gi_acidity">Acidity / Acid reflux</div>
+            <div class="chip" data-group="gi" data-i18n="q_gi_other">Other</div>
+          </div>
+        </div>
+        <div class="field"><label><span data-i18n="q_supp_label">Current medications, vitamins or supplements</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip" data-i18n="q_supp_none">None</div>
+            <div class="chip sel" data-i18n="q_supp_whey">Whey / plant protein</div>
+            <div class="chip" data-i18n="q_supp_perf">Performance (Creatine, Electrolytes)</div>
+            <div class="chip" data-i18n="q_supp_vitamins">Prescribed vitamins/minerals</div>
+            <div class="chip" data-i18n="q_supp_ayur">Ayurvedic (Ashwagandha, Shilajit)</div>
+          </div>
+        </div>
+        <button class="btn secondary" style="width:100%;justify-content:center;margin-top:6px;" onclick="document.getElementById('assessTabs').querySelector('[data-sub=a4]').click()" data-i18n="btn_next_section">Next section →</button>
+      </div>
+    </div>
+
+    <div class="subview" id="a4">
+      <div class="card">
+        <h3><span data-i18n="s4_title">Section 4 — For para-athletes</span> <span class="tag-optional" data-i18n="s4_tag">Shown only if relevant</span></h3>
+        <div class="sectiondesc" data-i18n="s4_desc">If this applies to you, it helps us design fair, accurate energy and nutrition targets for your body.</div>
+        <div class="field"><label><span data-i18n="q_impair_label">Type of impairment</span></label>
+          <div class="chips">
+            <div class="chip sel" data-group="impairment" data-i18n="q_impair_na">Not Applicable</div>
+            <div class="chip" data-group="impairment" data-i18n="q_impair_phys">Physical impairment</div>
+            <div class="chip" data-group="impairment" data-i18n="q_impair_visual">Visual impairment</div>
+            <div class="chip" data-group="impairment" data-i18n="q_impair_intel">Intellectual impairment</div>
+          </div>
+        </div>
+        <div class="field"><label><span data-i18n="q_device_label">Assistive device used during daily life or training</span></label>
+          <div class="chips">
+            <div class="chip sel" data-group="device" data-i18n="q_device_none">None</div>
+            <div class="chip" data-group="device" data-i18n="q_device_wheelchair">Wheelchair</div>
+            <div class="chip" data-group="device" data-i18n="q_device_prosthesis">Prosthesis</div>
+            <div class="chip" data-group="device" data-i18n="q_device_crutches">Crutches</div>
+            <div class="chip" data-group="device" data-i18n="q_device_orthosis">Orthosis / Brace</div>
+            <div class="chip" data-group="device" data-i18n="q_device_other">Other</div>
+          </div>
+        </div>
+        <div class="hint" data-i18n="q_s4_hint">This section is shown because you told us you're a para-athlete.</div>
+        <button class="btn secondary" style="width:100%;justify-content:center;margin-top:12px;" onclick="document.getElementById('assessTabs').querySelector('[data-sub=a5]').click()" data-i18n="btn_next_section">Next section →</button>
+      </div>
+    </div>
+
+    <div class="subview" id="a5">
+      <div class="card">
+        <h3 data-i18n="s5_title">Section 5 — Motivation &amp; additional information</h3>
+        <div class="sectiondesc" data-i18n="s5_desc">Last step — tell us how ready you are to follow a plan, and anything else we should know.</div>
+        <div class="field"><label><span data-i18n="q_commit_label">Commitment level to adjusting daily food routine</span> <span class="tag-required">*</span></label>
+          <div class="chips">
+            <div class="chip sel" data-group="commit" data-i18n="q_commit_ready">Ready to follow a structured plan</div>
+            <div class="chip" data-group="commit" data-i18n="q_commit_simple">Need a simple step-by-step routine</div>
+            <div class="chip" data-group="commit" data-i18n="q_commit_worried">Willing to try, worried about comfort foods</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="q_notes_label">Anything about your routine, dislikes, or setup your nutritionist should know?</label>
+          <textarea placeholder="Optional notes..."></textarea></div>
+        <div class="field" style="display:flex;align-items:center;gap:8px;"><input type="checkbox" style="width:auto;" checked> <label style="margin:0;" data-i18n="q_promise_label">I promise to show up focused, honest, and ready to learn.</label></div>
+        <button class="btn" style="width:100%;justify-content:center;" onclick="progress.assessment=true; showView('training')" data-i18n="btn_submit_assess">Submit assessment &amp; continue to Training Plan →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAINING PLAN -->
+  <div class="view" id="training">
+    <div class="pagehead">
+      <div class="eyebrow" data-i18n="training_eyebrow">Recommended · updated at every consultation</div>
+      <h1 data-i18n="training_title">Weekly Training Plan</h1>
+      <p data-i18n="training_sub">Keep this current so your nutritionist can time your fueling around real sessions.</p>
+    </div>
+    <div class="card">
+      <div class="grid3">
+        <div class="field"><label>Sport / Discipline</label><input type="text" value="Badminton"></div>
+        <div class="field"><label data-i18n="q_phase_label">Current training phase / block</label>
+          <div class="chips">
+            <div class="chip sel" data-group="phase" data-i18n="phase_precomp">Pre-competition</div>
+            <div class="chip" data-group="phase" data-i18n="phase_off">Off-season</div>
+            <div class="chip" data-group="phase" data-i18n="phase_taper">Taper</div>
+          </div>
+        </div>
+        <div class="field"><label>Week starting</label><input type="date" value="2026-07-20"></div>
+      </div>
+      <div class="tablewrap"><table class="mini-table">
+        <thead><tr><th>Day</th><th>Session 1 — Type / Start–End</th><th>Session 2 — Type / Start–End</th></tr></thead>
+        <tbody>
+          <tr><td>Monday</td><td contenteditable="true">Skill training · 7:00 – 9:00 AM</td><td contenteditable="true">S&amp;C · 5:00 – 6:30 PM</td></tr>
+          <tr><td>Tuesday</td><td contenteditable="true">Match play · 7:00 – 9:30 AM</td><td contenteditable="true">Rest</td></tr>
+          <tr><td>Wednesday</td><td contenteditable="true">Skill training · 7:00 – 9:00 AM</td><td contenteditable="true">S&amp;C · 5:00 – 6:30 PM</td></tr>
+          <tr><td>Thursday</td><td contenteditable="true">Active recovery · 8:00 – 9:00 AM</td><td contenteditable="true">Rest</td></tr>
+          <tr><td>Friday</td><td contenteditable="true">Skill training · 7:00 – 9:00 AM</td><td contenteditable="true">Nutrition consult · 5:30 – 6:00 PM</td></tr>
+          <tr><td>Saturday</td><td contenteditable="true">Match play · 8:00 – 10:30 AM</td><td contenteditable="true">Rest</td></tr>
+          <tr><td>Sunday</td><td contenteditable="true">Rest day</td><td contenteditable="true">—</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint" style="margin-top:6px;">Tap any session cell to type your own schedule directly, or upload/photograph a plan instead.</p>
+      <div class="btnrow" style="margin-top:14px;">
+        <button class="btn" onclick="progress.training=true; toast('Training plan saved &amp; updated'); showView('recall')" data-i18n="btn_save_training">Save &amp; continue to Dietary Recall →</button>
+        <button class="btn secondary" onclick="toast('File uploaded')">Upload as file instead</button>
+        <button class="btn secondary" onclick="document.getElementById('trainingCameraInput').click()">📷 Take a photo</button>
+        <input type="file" id="trainingCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="toast('Photo captured &amp; uploaded')">
+      </div>
+    </div>
+  </div>
+
+  <!-- DIETARY RECALL -->
+  <!-- DEV NOTE (per Sheetal, confirmed): table starts empty, no sample meal data, so
+       athletes aren't confused into thinking it's an example to follow. "Show example"
+       button idea deferred to V2, to revisit only if athletes report not knowing what/how
+       to fill in. -->
+  <div class="view" id="recall">
+    <div class="pagehead">
+      <div class="eyebrow" data-i18n="recall_eyebrow">Recommended</div>
+      <h1 data-i18n="recall_title">24-Hour Dietary Recall</h1>
+      <p data-i18n="recall_sub">Log a typical training day, including both sessions where applicable.</p>
+    </div>
+    <div class="card">
+      <div class="grid3">
+        <div class="field"><label>Date of recall</label><input type="date"></div>
+        <div class="field"><label>Sport / Discipline</label><input type="text" placeholder="e.g. Badminton"></div>
+        <div class="field"><label>Upload instead</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="file" style="flex:1;">
+            <button type="button" class="btn secondary sm" onclick="document.getElementById('recallCameraInput').click()" title="Take a photo">📷</button>
+            <input type="file" id="recallCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="toast('Photo captured & uploaded')">
+          </div>
+        </div>
+      </div>
+      <h4>Early Morning</h4>
+      <div class="tablewrap"><table class="mini-table">
+        <thead><tr><th>Time</th><th>Food &amp; Beverage</th><th>Portion</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="mealgroup" style="margin-top:14px;border-color:var(--teal);">
+        <div style="padding:11px 16px;background:var(--teal-light);font-weight:700;font-size:12px;text-transform:uppercase;font-family:'IBM Plex Mono';color:var(--teal);">Session 1 — Training (Pre / During / Post-Workout only)</div>
+        <div style="padding:6px 16px 14px;">
+          <div class="tablewrap"><table class="mini-table">
+            <thead><tr><th>Stage</th><th>Time</th><th>Food &amp; Beverage</th><th>Portion</th></tr></thead>
+            <tbody>
+              <tr><td>Pre-workout</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+              <tr><td>During workout</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+              <tr><td>Post-workout</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+
+
+      <h4>Breakfast</h4>
+      <div class="tablewrap"><table class="mini-table">
+        <thead><tr><th>Time</th><th>Food &amp; Beverage</th><th>Portion</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Lunch</h4>
+      <div class="tablewrap"><table class="mini-table">
+        <thead><tr><th>Time</th><th>Food &amp; Beverage</th><th>Portion</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="mealgroup" style="margin-top:18px;border-color:var(--teal);">
+        <div style="padding:11px 16px;background:var(--teal-light);font-weight:700;font-size:12px;text-transform:uppercase;font-family:'IBM Plex Mono';color:var(--teal);">Session 2 — Training (Pre / During / Post-Workout only)</div>
+        <div style="padding:6px 16px 14px;">
+          <div class="tablewrap"><table class="mini-table">
+            <thead><tr><th>Stage</th><th>Time</th><th>Food &amp; Beverage</th><th>Portion</th></tr></thead>
+            <tbody>
+              <tr><td>Pre-workout</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+              <tr><td>During workout</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+              <tr><td>Post-workout</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+
+
+      <h4>Dinner</h4>
+      <div class="tablewrap"><table class="mini-table">
+        <thead><tr><th>Time</th><th>Food &amp; Beverage</th><th>Portion</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Bedtime</h4>
+      <div class="tablewrap"><table class="mini-table">
+        <thead><tr><th>Time</th><th>Food &amp; Beverage</th><th>Portion</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table></div>
+      <h4>Supplements taken</h4>
+      <div class="tablewrap"><table class="mini-table" id="supplementTable">
+        <thead><tr><th>Supplement</th><th>Brand</th><th>Dose</th><th>Time</th><th></th></tr></thead>
+        <tbody>
+          <tr><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td><button class="btn secondary sm" onclick="addSupplementRow(this)">+</button></td></tr>
+        </tbody>
+      </table></div>
+      <div class="btnrow" style="margin-top:14px;"><button class="btn" onclick="progress.recall=true; toast('Dietary recall saved'); showView('book')" data-i18n="btn_save_recall">Save &amp; continue to Booking →</button></div>
+    </div>
+  </div>
+
+  <!-- BOOK -->
+  <div class="view" id="book">
+    <div class="pagehead">
+      <div class="eyebrow" data-i18n="book_eyebrow">Step 4 of 4 · via Calendly</div>
+      <h1 data-i18n="book_title">Book a consultation</h1>
+      <p data-i18n="book_sub">Assessment, training plan, and dietary recall received — you're ready to book.</p>
+    </div>
+    <div class="notice coral" data-i18n="book_note1">Complete the Pre-Assessment, Training Plan, and Diet Recall to book a consultation.</div>
+    <div class="card">
+      <h3 data-i18n="book_card_title">Book, reschedule, or cancel</h3>
+      <p style="font-size:13px;color:var(--slate);margin-top:-6px;" data-i18n="book_card_desc">Click the Calendly link below to book, reschedule, or cancel your appointment with your nutritionist — all scheduling happens on Calendly directly, no separate in-app slot picker.</p>
+      <button class="btn" style="width:100%;justify-content:center;" onclick="tryConfirmBooking()" data-i18n="btn_open_calendly">Open Calendly link ↗</button>
+      <div class="hint" style="margin-top:10px;text-align:center;">khushibihani-htic/30min</div>
+    </div>
+    <div class="notice coral" data-i18n="book_note2">No-show policy: if you don't join within 10 minutes of the scheduled start, the appointment is marked No-Show and expires automatically. You'll need to book a new slot.</div>
+  </div>
+
+  <!-- DIET PLAN -->
+  <div class="view" id="plan">
+    <div class="pagehead">
+      <div class="eyebrow" id="planEyebrow">Updated 3 days ago · v3</div>
+      <h1 data-i18n="plan_title">Your nutrition plan</h1>
+      <p data-i18n="plan_sub">Prepared by Khushi Bihani after your last consultation.</p>
+      <button class="btn secondary sm" style="margin-top:10px;" onclick="window.print()"><span data-i18n="btn_export_pdf">📄 Export as PDF</span></button>
+    </div>
+
+    <div class="card">
+      <div class="profileline">
+        <div><div class="pl">Name</div><span id="planAthleteName">Meera R.</span></div>
+        <div><div class="pl">Age</div>19</div>
+        <div><div class="pl">Sport</div>Badminton</div>
+        <div><div class="pl">Training phase</div>Pre-competition</div>
+        <div><div class="pl">Goal</div>Faster recovery, energy management</div>
+        <div><div class="pl">Food preference</div>Veg + Eggs</div>
+      </div>
+    </div>
+
+    <div class="card" id="archivedVersionCard" style="display:none;background:var(--sand);">
+      <h3 id="archivedVersionTitle">Viewing v1 — baseline</h3>
+      <p id="archivedVersionNote" style="font-size:13px;color:var(--slate);"></p>
+      <button class="btn secondary sm" onclick="showCurrentVersion()">← Back to current plan (v3)</button>
+    </div>
+
+    <div class="card" id="currentMenuCard">
+      <h3>Plan for the Month — Menu Plan</h3>
+
+      <details class="mealgroup" open>
+        <summary>Early Morning / Pre-Morning Training</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Option 1 — Bread jam + almonds &amp; walnuts</div><div class="optqty">Jam 1 tbsp · White bread 2 slices · Walnuts 3–4 · Almonds 7–8</div></div>
+          <div class="mealopt"><div class="optname">Option 2 — Honey banana sandwich + nuts</div><div class="optqty">Honey 1 tbsp · Banana 1 · White bread 2 slices · Walnuts 3–4 · Almonds 7–8</div></div>
+          <div class="mealopt"><div class="optname">Option 3 — Banana with honey/dates + nuts</div><div class="optqty">Red banana 2 · Honey 2 tbsp · Dates 2 · Walnuts 3–4 · Almonds 7–8</div></div>
+          <div class="mealopt"><div class="optname">Option 4 — Banana shake (low-fat milk) + nuts</div><div class="optqty">Low-fat milk 200ml · Banana 1 · Honey 1 tbsp · Walnuts 3–4 · Almonds 7–8</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>During-Training (Session 1)</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Under 2 hrs — Coconut water / reload tablet</div><div class="optqty">Coconut water 250ml, or Fast&amp;Up reload 1 tab in 250ml water</div><div class="optremark">Consume 500ml fluids per hour of training</div></div>
+          <div class="mealopt"><div class="optname">Over 2 hrs — Lemon sugar water / ISO reload</div><div class="optqty">Lemon 1 · Sugar 2 tbsp · Water 500ml · Dates 2, or ISO Reload powder 1 scoop in 500ml water</div><div class="optremark">Consume one option per hour of training</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>Post-Training (Session 1)</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Whey + creatine + whole fruit</div><div class="optqty">Whey ½ scoop · Creatine 1 scoop · Water 250ml · 1 whole fruit or 2–3 pineapple slices</div><div class="optremark">Consume within 30 minutes of training</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>Breakfast</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Eggs + sprouts + dosa/idli/poha</div><div class="optqty">Eggs 2 · Sprouts/lobia/chana 1 small bowl · Masala dosa 1, or Idli 3, or Poha/upma 1 small plate</div><div class="optremark">Take Vitamin D supplement after breakfast (1 capsule/week)</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>Lunch</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Chapati/rice + protein curry + salad</div><div class="optqty">Chapati 3, or rice 200–250g · Protein/paneer curry 100g · Salad 1 plate/150g</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>Pre-Training (Session 2)</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Option 1 — Peanut butter &amp; jam sandwich</div><div class="optqty">Peanut butter 1 tbsp · Jam 1 tbsp · White bread 2 slices</div></div>
+          <div class="mealopt"><div class="optname">Option 2 — Honey banana sandwich</div><div class="optqty">Honey 1 tbsp · Banana 1 · White bread 2 slices</div></div>
+          <div class="mealopt"><div class="optname">Option 3 — Cold mango sandwich</div><div class="optqty">Mango 1 medium · White bread 2 slices</div></div>
+          <div class="mealopt"><div class="optname">Option 4 — Banana with honey/dates</div><div class="optqty">Red banana 2 small · Honey 1 tbsp · Dates 2</div></div>
+          <div class="mealopt"><div class="optname">Option 5 — Mixed fruit bowl with honey</div><div class="optqty">Honey 1 tbsp · Seasonal fruits 1 big bowl</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>During-Training (Session 2)</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Under 2 hrs — Coconut water / reload tablet</div><div class="optqty">Coconut water 250ml, or Fast&amp;Up reload 1 tab in 250ml water</div><div class="optremark">Consume 500ml fluids per hour of training</div></div>
+          <div class="mealopt"><div class="optname">Over 2 hrs — Lemon sugar water / ISO reload</div><div class="optqty">Lemon 1 · Sugar 1 tbsp · Dates 2 · Coconut water 500ml, or ISO Reload powder 1 scoop in 500ml water</div><div class="optremark">Consume one option per hour of training</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>Post-Training (Session 2)</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Whey protein + whole fruit</div><div class="optqty">Whey ½ scoop · Water 250ml · 1 whole fruit or 2–3 pineapple slices</div><div class="optremark">Consume within 30 minutes of training</div></div>
+        </div>
+      </details>
+
+      <details class="mealgroup">
+        <summary>Dinner</summary>
+        <div class="body">
+          <div class="mealopt"><div class="optname">Option 1 — Dosa/idli + sambar + curd</div><div class="optqty">Masala dosa 2, or idli 3–4 · Sambar 1 bowl · Low-fat curd 1 bowl · Salad 1 plate</div></div>
+          <div class="mealopt"><div class="optname">Option 2 — Chapati/rice + curry + dal + curd</div><div class="optqty">Chapati 2–3, or rice 200–250g · Vegetable curry 1 bowl · Dal 1 bowl · Low-fat curd 1 bowl · Salad 1 plate</div></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Nutritional guidelines / notes</h3>
+      <div class="doclist">
+        <div class="doc" style="border:none;padding:5px 0;">Switch to mustard oil for cooking, use as little oil as possible.</div>
+        <div class="doc" style="border:none;padding:5px 0;">Don't train empty stomach — eat your pre-training meal 30–60 min before.</div>
+        <div class="doc" style="border:none;padding:5px 0;">Carry your protein/creatine drink + fruit and consume within 30 min post-training.</div>
+        <div class="doc" style="border:none;padding:5px 0;">Prefer lean meat and low-fat dairy.</div>
+        <div class="doc" style="border:none;padding:5px 0;">Include green leafy vegetables and beetroot in salads.</div>
+        <div class="doc" style="border:none;padding:5px 0;">On rest days, skip creatine but continue whey protein.</div>
+        <div class="doc" style="border:none;padding:5px 0;">Avoid junk/outside food.</div>
+        <div class="doc" style="border:none;padding:5px 0;">Drink to thirst — urine should stay light pale yellow.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Supplements</h3>
+      <div class="tablewrap"><table class="mini-table">
+        <thead><tr><th>Supplement</th><th>Dose / Instructions</th></tr></thead>
+        <tbody>
+          <tr><td>Fast&amp;Up Reload Tablets</td><td>1 tab in 250ml water during training</td></tr>
+          <tr><td>Fast&amp;Up ISO Reload Powder</td><td>1 scoop in 500ml water, training over 2 hrs</td></tr>
+          <tr><td>Whey Protein Isolate</td><td>½ scoop post-training</td></tr>
+          <tr><td>Creatine Monohydrate</td><td>1 scoop, post morning training only</td></tr>
+          <tr><td>Vitamin D 60k</td><td>1 capsule per week, after breakfast</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Previous meal plans</h3>
+        <p class="hint" style="margin-top:-6px;">Only the current plan and the 2 most recent previous versions are kept — older versions are removed automatically.</p>
+        <div class="row"><span class="lbl">v3 — current</span><span class="val">24 Jul</span></div>
+        <div class="row" style="cursor:pointer;" onclick="showArchivedVersion('v2')"><span class="lbl">v2 <span style="text-decoration:underline;color:var(--teal);">(view)</span></span><span class="val">18 Jun</span></div>
+        <div class="row" style="cursor:pointer;" onclick="showArchivedVersion('v1')"><span class="lbl">v1 — baseline <span style="text-decoration:underline;color:var(--teal);">(view)</span></span><span class="val">03 Aug</span></div>
+      </div>
+      <div class="card">
+        <h3>Next follow-up</h3>
+        <div class="row"><span class="lbl">Scheduled date</span><span class="val">16 Aug 2026</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Post-consultation documents</h3>
+      <p style="font-size:12.5px;color:var(--slate);margin-top:-6px;">Requested by your nutritionist after your last session.</p>
+      <div class="doclist">
+        <div class="doc"><span class="name"><span class="icon">B</span>Updated blood report</span><button class="btn ghost sm" onclick="toast('Blood report uploaded')">Upload</button></div>
+        <div class="doc"><span class="name"><span class="icon">C</span>Body composition (BCA)</span><button class="btn ghost sm" onclick="toast('BCA data uploaded')">Upload</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="view" id="messages">
+    <div class="pagehead">
+      <div class="eyebrow" data-i18n="msg_eyebrow">Secure in-app messaging</div>
+      <h1 data-i18n="msg_title">Chat with Khushi Bihani</h1>
+      <p data-i18n="msg_sub">If you have any doubts or questions about your diet plan or anything else, you can text your nutritionist here, or book an additional call.</p>
+    </div>
+    <div class="card">
+      <div class="chatlog" id="chatlog">
+        <div class="msg in">Hi Meera! Your v3 plan is up — let me know if the post-session shake timing works with your schedule.<span class="t">10:12 AM</span></div>
+        <div class="msg out">Works well, thank you! Quick q — can I swap paneer for tofu on non-training days?<span class="t">10:20 AM</span></div>
+        <div class="msg in">Yes, that's fine — similar protein profile. I'll note it on your plan.<span class="t">10:24 AM</span></div>
+      </div>
+      <div class="composer">
+        <input type="file" id="chatFileInput" style="display:none;" onchange="sendFile()">
+        <button class="btn secondary sm" style="padding:9px 12px;" onclick="document.getElementById('chatFileInput').click()" title="Attach a file">📎</button>
+        <input type="text" id="chatInput" placeholder="Type a message... (attach photos or documents too)" onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="btn" onclick="sendMsg()">Send</button>
+      </div>
+      <button class="btn secondary" style="width:100%;justify-content:center;margin-top:12px;" onclick="showView('book')" data-i18n="btn_book_additional">📅 Book an additional consultation</button>
+    </div>
+  </div>
+
+  <!-- NUTRITIONIST CONSOLE -->
+  <div class="view" id="nutri">
+    <div class="pagehead"><div class="eyebrow">Nutritionist console · <span id="nutriConsoleName">Khushi Bihani</span></div><h1>Athlete list &amp; consultation workspace</h1><p>3 consultations today · 1 pending diet plan · 1 follow-up review due</p></div>
+    <div class="subtabs" id="nutriTabs">
+      <button class="active" data-sub="n1">Athlete List</button>
+      <button data-sub="n2">Consultation Workspace</button>
+      <button data-sub="n3">Follow-Up Review</button>
+    </div>
+
+    <div class="subview active" id="n1">
+      <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input type="text" id="athleteSearch" placeholder="Search athlete by name..." style="max-width:260px;" oninput="filterAthletes()">
+        <select id="assessFilter" style="max-width:200px;" onchange="filterAthletes()">
+          <option value="">All assessment statuses</option>
+          <option value="Complete">Complete</option>
+          <option value="Partial">Partial</option>
+          <option value="Missing">Missing</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="tablewrap"><table id="athleteTable">
+          <thead><tr><th>Athlete</th><th>Next consult</th><th>Assessment</th><th>Adherence</th><th></th></tr></thead>
+          <tbody>
+            <tr data-name="Meera R." data-status="Complete"><td style="font-weight:600;">Meera R.</td><td>Today, 5:30 PM</td><td><span class="flag green">Complete</span></td><td>82%</td><td><button class="btn secondary sm" onclick="document.getElementById('nutriTabs').querySelector('[data-sub=n2]').click()">Open</button></td></tr>
+            <tr data-name="Arjun K." data-status="Missing"><td style="font-weight:600;">Arjun K.</td><td>Today, 6:15 PM</td><td><span class="flag red">Missing</span></td><td>54%</td><td><button class="btn secondary sm" onclick="toast('Opening Arjun\'s profile')">Open</button></td></tr>
+            <tr data-name="Divya S." data-status="Complete"><td style="font-weight:600;">Divya S.</td><td>Follow-up in 6 days</td><td><span class="flag green">Complete</span></td><td>91%</td><td><button class="btn secondary sm" onclick="document.getElementById('nutriTabs').querySelector('[data-sub=n3]').click()">Open</button></td></tr>
+            <tr data-name="Rohan V." data-status="Partial"><td style="font-weight:600;">Rohan V.</td><td>No-show · rebook needed</td><td><span class="flag amber">Partial</span></td><td>63%</td><td><button class="btn secondary sm" onclick="toast('Opening Rohan\'s profile')">Open</button></td></tr>
+            <tr data-name="Priya N." data-status="Complete"><td style="font-weight:600;">Priya N.</td><td>Tomorrow, 4:00 PM</td><td><span class="flag green">Complete</span></td><td>76%</td><td><button class="btn secondary sm" onclick="toast('Opening Priya\'s profile')">Open</button></td></tr>
+            <tr data-name="Karthik S." data-status="Partial"><td style="font-weight:600;">Karthik S.</td><td>Follow-up in 2 days</td><td><span class="flag amber">Partial</span></td><td>68%</td><td><button class="btn secondary sm" onclick="toast('Opening Karthik\'s profile')">Open</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="subview" id="n2">
+      <div class="notice info">Athlete uploads of new documents trigger a notification here automatically.</div>
+      <div class="grid">
+        <div class="card">
+          <h3>Meera R. — full profile</h3>
+          <h4>Pre-consultation assessment</h4>
+          <div class="row"><span class="lbl">Primary goal</span><span class="val">Faster recovery</span></div>
+          <div class="row"><span class="lbl">Dietary preference</span><span class="val">Veg + Eggs</span></div>
+          <div class="row"><span class="lbl">Allergies</span><span class="val">None</span></div>
+          <div class="row"><span class="lbl">GI symptoms</span><span class="val">None</span></div>
+          <h4>Documents on file</h4>
+          <div class="doclist">
+            <div class="doc"><span class="name"><span class="icon">W</span>Weekly Training Plan</span><span class="badge">Updated today</span></div>
+            <div class="doc"><span class="name"><span class="icon">D</span>24-Hour Dietary Recall</span><span class="badge">22 Jul</span></div>
+            <div class="doc"><span class="name"><span class="icon">B</span>Blood report</span><span class="badge">18 Jun</span></div>
+          </div>
+          <h4>Previous consultation records</h4>
+          <div class="row"><span class="lbl">18 Jun — Initial consult</span><span class="val"><button class="btn ghost sm" onclick="toast('Showing consult notes from 18 Jun')">View notes</button></span></div>
+          <div class="row"><span class="lbl">v2 diet plan</span><span class="val"><button class="btn ghost sm" onclick="toast('Showing v2 diet plan')">View</button></span></div>
+        </div>
+        <div class="card">
+          <h3>Real-time consultation notes</h3>
+          <textarea style="min-height:140px;" placeholder="Notes are permanently linked to the athlete's profile...">Reports low appetite post-match. Adjusting hydration protocol. Continue current protein target.</textarea>
+          <button class="btn" style="width:100%;justify-content:center;margin-top:10px;" onclick="toast('Note saved to ' + currentAthleteFirst + '\'s profile')">Save note to profile</button>
+          <h4 data-i18n="nutri_h4_update">Update diet plan</h4>
+          <div class="field"><label data-i18n="nutri_upload_plan_label">Upload updated diet plan</label><input type="file" id="publishFileInput"></div>
+          <button class="btn coral" style="width:100%;justify-content:center;margin-top:10px;" onclick="publishPlan()" data-i18n="nutri_publish_btn">Publish new plan version (athlete notified)</button>
+          <h4 data-i18n="nutri_h4_request">Request documents</h4>
+          <div class="chips">
+            <div class="chip" data-i18n="nutri_req_blood" onclick="toast(this.textContent+' requested from ' + currentAthleteFirst)">Updated blood report</div>
+            <div class="chip" data-i18n="nutri_req_bca" onclick="toast(this.textContent+' requested from ' + currentAthleteFirst)">BCA</div>
+            <div class="chip" data-i18n="nutri_req_training" onclick="toast(this.textContent+' requested from ' + currentAthleteFirst)">Training plan</div>
+            <div class="chip" data-i18n="nutri_req_perf" onclick="toast(this.textContent+' requested from ' + currentAthleteFirst)">Performance testing report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subview" id="n3">
+      <div class="card">
+        <h3>Follow-up review — Divya S. (1 month since last plan)</h3>
+        <div class="field"><label data-i18n="fu_compliance_label">Compliance with plan</label>
+          <div class="chips">
+            <div class="chip sel" data-group="compliance" data-i18n="fu_good">Good</div>
+            <div class="chip" data-group="compliance" data-i18n="fu_partial">Partial</div>
+            <div class="chip" data-group="compliance" data-i18n="fu_poor">Poor</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_bodyweight_label">Body weight / composition change</label>
+          <div class="chips">
+            <div class="chip sel" data-group="bodyweight" data-i18n="fu_stable">Stable</div>
+            <div class="chip" data-group="bodyweight" data-i18n="fu_increased">Increased</div>
+            <div class="chip" data-group="bodyweight" data-i18n="fu_decreased">Decreased</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_loadchange_label">Training load change</label>
+          <div class="chips">
+            <div class="chip" data-group="loadchange" data-i18n="fu_increased2">Increased</div>
+            <div class="chip sel" data-group="loadchange" data-i18n="fu_stable2">Stable</div>
+            <div class="chip" data-group="loadchange" data-i18n="fu_decreased2">Decreased</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_medical_label">Medical updates / injuries</label>
+          <div class="chips">
+            <div class="chip sel" data-group="medical" data-i18n="fu_none">None</div>
+            <div class="chip" data-group="medical" data-i18n="fu_minor">Minor issue</div>
+            <div class="chip" data-group="medical" data-i18n="fu_referral">Needs physician referral</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_gi_label">GI issues</label>
+          <div class="chips">
+            <div class="chip sel" data-group="giissues" data-i18n="fu_none2">None</div>
+            <div class="chip" data-group="giissues" data-i18n="fu_occasional">Occasional</div>
+            <div class="chip" data-group="giissues" data-i18n="fu_frequent">Frequent</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_recovery_label">Recovery status</label>
+          <div class="chips">
+            <div class="chip sel" data-group="recovery" data-i18n="fu_good2">Good</div>
+            <div class="chip" data-group="recovery" data-i18n="fu_fair">Fair</div>
+            <div class="chip" data-group="recovery" data-i18n="fu_poor2">Poor</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_compsched_label">Competition schedule</label>
+          <div class="chips">
+            <div class="chip sel" data-group="compsched" data-i18n="fu_none_up">None upcoming</div>
+            <div class="chip" data-group="compsched" data-i18n="fu_within2w">Within 2 weeks</div>
+            <div class="chip" data-group="compsched" data-i18n="fu_inseason">In-season / frequent</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_progress_label">Overall progress toward goals</label>
+          <div class="chips">
+            <div class="chip sel" data-group="progress" data-i18n="fu_ontrack">On track</div>
+            <div class="chip" data-group="progress" data-i18n="fu_ahead">Ahead of target</div>
+            <div class="chip" data-group="progress" data-i18n="fu_behind">Behind target</div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="fu_barriers_label">Barriers to adherence</label>
+          <div class="chips"><div class="chip" data-i18n="fu_busy">Busy schedule</div><div class="chip" data-i18n="fu_travel">Travel</div><div class="chip" data-i18n="fu_lowapp">Low appetite</div><div class="chip" data-i18n="fu_forgot">Forgot</div><div class="chip" data-i18n="fu_financial">Financial constraints</div><div class="chip sel" data-i18n="fu_none3">None</div></div>
+        </div>
+        <h4 data-i18n="fu_decision">Decision</h4>
+        <div class="chips"><div class="chip sel" data-i18n="fu_continue">Continue existing plan</div><div class="chip" data-i18n="fu_modify">Modify current plan</div><div class="chip" data-i18n="fu_newstrat">New nutrition strategy</div></div>
+        <button class="btn" style="margin-top:14px;" onclick="toast('Review saved — next follow-up scheduled')" data-i18n="fu_save_btn">Save review &amp; schedule next follow-up</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button id="floatSpeakBtn" onclick="toggleSpeak()" title="Read this page aloud" class="speakFab">🔊 <span class="speakFabLabel">Read aloud</span></button>
+<div id="mascotFab" class="mascotFab" onclick="toggleSpeak()" title="Tap for your buddy to read this page aloud">
+  <div class="bubble" id="mascotBubble">Tap me!</div>
+  <div class="charWrap">
+    <svg width="64" height="64" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="88" rx="30" ry="10" fill="#000" opacity=".08"/>
+      <path d="M50 8 C34 8 26 20 26 30 L24 34 L30 33 C29 40 31 46 34 50 L30 52 C25 44 24 34 27 26 C24 20 26 10 38 6 C42 3 58 3 62 6 C74 10 76 20 73 26 C76 34 75 44 70 52 L66 50 C69 46 71 40 70 33 L76 34 L74 30 C74 20 66 8 50 8 Z" fill="#2B2140"/>
+      <path d="M28 32 Q22 20 34 10 Q30 20 34 26 Z" fill="#2B2140"/>
+      <path d="M72 32 Q78 20 66 10 Q70 20 66 26 Z" fill="#2B2140"/>
+      <path d="M18 44 Q50 30 82 44 L80 40 Q50 27 20 40 Z" fill="#FF6B4A"/>
+      <path d="M50 26 C32 26 24 40 25 54 C25 68 34 80 50 80 C66 80 75 68 75 54 C76 40 68 26 50 26 Z" fill="#FFDCB0"/>
+      <path d="M25 54 C20 52 20 44 25 43" stroke="#FFDCB0" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M75 54 C80 52 80 44 75 43" stroke="#FFDCB0" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M30 46 Q36 42 42 46" stroke="#2B2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M58 46 Q64 42 70 46" stroke="#2B2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="36" cy="55" rx="8.5" ry="10.5" fill="#fff"/>
+      <ellipse cx="64" cy="55" rx="8.5" ry="10.5" fill="#fff"/>
+      <ellipse class="eye" cx="36" cy="57" rx="6.5" ry="8.5" fill="#3B7373"/>
+      <ellipse class="eye" cx="64" cy="57" rx="6.5" ry="8.5" fill="#3B7373"/>
+      <ellipse cx="36" cy="59" rx="3" ry="4" fill="#1A2B2B"/>
+      <ellipse cx="64" cy="59" rx="3" ry="4" fill="#1A2B2B"/>
+      <circle cx="33.5" cy="53" r="2" fill="#fff"/>
+      <circle cx="61.5" cy="53" r="2" fill="#fff"/>
+      <circle cx="38" cy="61" r="1" fill="#fff" opacity=".8"/>
+      <circle cx="66" cy="61" r="1" fill="#fff" opacity=".8"/>
+      <ellipse cx="26" cy="66" rx="6" ry="4" fill="#FF9B85" opacity=".55"/>
+      <ellipse cx="74" cy="66" rx="6" ry="4" fill="#FF9B85" opacity=".55"/>
+      <rect class="mouth" x="43" y="70" width="14" height="4" rx="2" fill="#B8493B"/>
+      <path d="M20 82 Q50 72 80 82 L80 92 Q50 84 20 92 Z" fill="#2A6F6F"/>
+    </svg>
+  </div>
+</div>
+
+<footer class="note">Mockup for internal review &amp; developer hand-off — Acrophase Nutrition module, based on the approved PRD (23 Jul 2026). Covers: pre-consultation assessment (5 sections), weekly training plan, 24-hour dietary recall, Calendly-based booking with no-show handling, diet plan versioning, in-app messaging, nutritionist consultation workspace, and monthly follow-up review.</footer>
+
+<script>
+  // Language support — EN / HI / TA
+  // NOTE: These are demo-purpose translations for the mockup. Before real
+  // deployment, all athlete-facing and nutrition-content text must be
+  // reviewed by a native speaker / the nutrition team, since incorrect
+  // translation of dosage or health-related instructions could be unsafe.
+  const I18N = {
+    en: {
+      nav_home:"Home", nav_assess:"Pre-Assessment", nav_training:"Training Plan", nav_recall:"Dietary Recall",
+      nav_book:"Book", nav_plan:"⭐ Diet Plan", nav_messages:"Messages", nav_nutri:"Nutritionist Console",
+      home_eyebrow:"Athlete dashboard", home_greeting:"Good morning", home_sub:"Here's where your nutrition stands today.",
+      assess_eyebrow:"Mandatory · gates booking", assess_title:"Nutrition Pre-Consultation Assessment", assess_sub:"This helps your nutritionist understand your health, training, and nutrition background before your consultation. You cannot book a slot until this is submitted.",
+      training_eyebrow:"Recommended · updated at every consultation", training_title:"Weekly Training Plan", training_sub:"Keep this current so your nutritionist can time your fueling around real sessions.",
+      recall_eyebrow:"Recommended", recall_title:"24-Hour Dietary Recall", recall_sub:"Log a typical training day, including both sessions where applicable.",
+      book_eyebrow:"Step 4 of 4 · via Calendly", book_title:"Book a consultation", book_sub:"Assessment, training plan, and dietary recall received — you're ready to book.",
+      plan_title:"Your nutrition plan", plan_sub:"Prepared by Khushi Bihani after your last consultation.",
+      s1_title:"Section 1 — Sport, training & goals", s1_desc:"This section tells us about your sport and what you want to achieve.",
+      s2_title:"Section 2 — Dietary habits & food environment", s2_desc:"This tells us the type of food you eat.",
+      s3_title:"Section 3 — Health, medical history & supplements", s3_desc:"Safety First: Tell us about your allergies, medical history, and daily supplements.",
+      s4_title:"Section 4 — For para-athletes", s4_tag:"Shown only if relevant", s4_desc:"If this applies to you, it helps us design fair, accurate energy and nutrition targets for your body.",
+      s5_title:"Section 5 — Motivation & additional information", s5_desc:"Last step — tell us how ready you are to follow a plan, and anything else we should know.",
+      btn_complete_assess:"Complete pre-assessment", btn_submit_assess:"Submit assessment & continue to Training Plan →",
+      btn_save_training:"Save & continue to Dietary Recall →", btn_save_recall:"Save & continue to Booking →",
+      btn_open_calendly:"Open Calendly link ↗", btn_export_pdf:"📄 Export as PDF", btn_next_section:"Next section →", msg_eyebrow:"Secure in-app messaging", msg_title:"Chat with Khushi Bihani", msg_sub:"If you have any doubts or questions about your diet plan or anything else, you can text your nutritionist here, or book an additional call.", btn_book_additional:"📅 Book an additional consultation", book_note1:"Complete the Pre-Assessment, Training Plan, and Diet Recall to book a consultation.", book_card_title:"Book, reschedule, or cancel", book_card_desc:"Click the Calendly link below to book, reschedule, or cancel your appointment with your nutritionist — all scheduling happens on Calendly directly, no separate in-app slot picker.", book_note2:"No-show policy: if you don't join within 10 minutes of the scheduled start, the appointment is marked No-Show and expires automatically. You'll need to book a new slot.",
+      voice_press:"Now, press the button called",
+      home_sub_kid:"Here's what to do today for your food and health.",
+      assess_title_kid:"A Few Questions About You", assess_sub_kid:"Just tap the answer that fits you best for each question. Take your time — you can't book your appointment until you finish.",
+      training_sub_kid:"Tell us your training for each day of the week — what time you train, and what kind of training it is.",
+      recall_title_kid:"What Did You Eat Yesterday?", recall_sub_kid:"This is the part where you tell us everything you ate and drank yesterday — your breakfast, lunch, dinner, and anything around your training, like a shake before or after practice. Try to remember everything, even small things like a biscuit or juice! If you take any vitamins or supplements, tell us those too.",
+      book_sub_kid:"You finished everything! Now pick a time to talk to your nutritionist.",
+      plan_sub_kid:"This is your food plan, made just for you by Khushi.",
+      s1_desc_kid:"Tell us about your sport, how much you train, how you feel during training, and what you want to get better at.",
+      s2_desc_kid:"Tell us what food you eat and where it usually comes from.",
+      s3_desc_kid:"Tell us if you're allergic to anything, if your tummy ever feels upset, or if you take any vitamins or medicine — so we can keep you safe.",
+      s4_desc_kid:"If you use any equipment to help you move or play your sport, tell us about it here. If not, just pick 'Not Applicable' and move on.",
+      s5_desc_kid:"Last one! Tell us how ready you feel to follow your new food plan, and anything else you want your nutritionist to know.",
+      voice_upload_hint:"If you have this saved as a file already, there's a separate button to upload it.",
+      mascot_bubble:"Tap me!",
+      login_announce:"You are on the sign-in page. Choose Athlete or Nutritionist to continue, then sign in if you already have an account, or sign up if you're new.",
+      q_phase_label:"Current training phase / block", phase_precomp:"Pre-competition", phase_off:"Off-season", phase_taper:"Taper",
+      nutri_h4_update:"Update diet plan", nutri_upload_plan_label:"Upload updated diet plan", nutri_publish_btn:"Publish new plan version (athlete notified)",
+      nutri_h4_request:"Request documents", nutri_req_blood:"Updated blood report", nutri_req_bca:"BCA", nutri_req_training:"Training plan", nutri_req_perf:"Performance testing report",
+      fu_compliance_label:"Compliance with plan", fu_good:"Good", fu_partial:"Partial", fu_poor:"Poor",
+      fu_bodyweight_label:"Body weight / composition change", fu_stable:"Stable", fu_increased:"Increased", fu_decreased:"Decreased",
+      fu_loadchange_label:"Training load change", fu_increased2:"Increased", fu_stable2:"Stable", fu_decreased2:"Decreased",
+      fu_medical_label:"Medical updates / injuries", fu_none:"None", fu_minor:"Minor issue", fu_referral:"Needs physician referral",
+      fu_gi_label:"GI issues", fu_none2:"None", fu_occasional:"Occasional", fu_frequent:"Frequent",
+      fu_recovery_label:"Recovery status", fu_good2:"Good", fu_fair:"Fair", fu_poor2:"Poor",
+      fu_compsched_label:"Competition schedule", fu_none_up:"None upcoming", fu_within2w:"Within 2 weeks", fu_inseason:"In-season / frequent",
+      fu_progress_label:"Overall progress toward goals", fu_ontrack:"On track", fu_ahead:"Ahead of target", fu_behind:"Behind target",
+      fu_barriers_label:"Barriers to adherence", fu_busy:"Busy schedule", fu_travel:"Travel", fu_lowapp:"Low appetite", fu_forgot:"Forgot", fu_financial:"Financial constraints", fu_none3:"None",
+      fu_decision:"Decision", fu_continue:"Continue existing plan", fu_modify:"Modify current plan", fu_newstrat:"New nutrition strategy",
+      fu_save_btn:"Save review & schedule next follow-up",
+      q_sport_label:"Sport(s) and years played", q_hours_label:"Average training hours per day",
+      q_hours_24:"2–4 hours", q_hours_lt1:"Less than 1 hour", q_hours_12:"1–2 hours", q_hours_gt4:"More than 4 hours",
+      q_energy_label:"Energy levels during training", q_energy_tired:"Occasionally tired", q_energy_high:"Energized throughout", q_energy_low:"Often fatigued",
+      q_intensity_label:"Average training intensity", q_intensity_low:"Low", q_intensity_mod:"Moderate", q_intensity_high:"High", q_intensity_vhigh:"Very high",
+      q_goal_label:"Primary goal right now", q_goal_recovery:"Faster recovery between sessions", q_goal_energy:"Boosting energy for long sessions",
+      q_goal_nerves:"Managing match-day nerves/digestion", q_goal_balance:"Balancing school & sports energy", q_goal_period:"Managing period cycle",
+      q_goal_lean:"Lean muscle / body fat management", q_goal_other:"Other",
+      q_dietpref_label:"Primary dietary preference", q_diet_veg:"Pure Veg", q_diet_vegegg:"Veg + Eggs", q_diet_nonveg:"Non-Veg", q_diet_vegan:"Vegan", q_diet_regional:"Regional/specific restrictions (e.g. Jain)",
+      q_mealsource_label:"Where do most daily meals come from?", q_ms_hostel:"Hostel / Sports Academy Mess", q_ms_home:"Home-cooked food", q_ms_outside:"Frequent outside food / delivery",
+      q_allergy_label:"Known food allergies or medical conditions", q_allergy_none:"None", q_allergy_dairy:"Dairy / Lactose intolerance", q_allergy_nuts:"Nuts / Peanuts", q_allergy_gluten:"Gluten / Wheat sensitivity", q_allergy_medical:"Medical condition (Asthma, Diabetes, Thyroid)",
+      q_gi_label:"Digestive (GI) symptoms frequently experienced", q_gi_none:"None", q_gi_diarrhoea:"Diarrhoea", q_gi_constipation:"Constipation", q_gi_nausea:"Nausea", q_gi_acidity:"Acidity / Acid reflux", q_gi_other:"Other",
+      q_supp_label:"Current medications, vitamins or supplements", q_supp_whey:"Whey / plant protein", q_supp_perf:"Performance (Creatine, Electrolytes)", q_supp_vitamins:"Prescribed vitamins/minerals", q_supp_ayur:"Ayurvedic (Ashwagandha, Shilajit)", q_supp_none:"None",
+      q_impair_label:"Type of impairment", q_impair_na:"Not Applicable", q_impair_phys:"Physical impairment", q_impair_visual:"Visual impairment", q_impair_intel:"Intellectual impairment",
+      q_device_label:"Assistive device used during daily life or training", q_device_none:"None", q_device_wheelchair:"Wheelchair", q_device_prosthesis:"Prosthesis", q_device_crutches:"Crutches", q_device_orthosis:"Orthosis / Brace", q_device_other:"Other",
+      q_s4_hint:"This section is shown because you told us you're a para-athlete.",
+      q_commit_label:"Commitment level to adjusting daily food routine", q_commit_ready:"Ready to follow a structured plan", q_commit_simple:"Need a simple step-by-step routine", q_commit_worried:"Willing to try, worried about comfort foods",
+      q_notes_label:"Anything about your routine, dislikes, or setup your nutritionist should know?", q_file_label:"Attach a file (optional)", q_promise_label:"I promise to show up focused, honest, and ready to learn.",
+      voice_nudge:"Just checking in — when you're ready, press the button called",
+    },
+    hi: {
+      nav_home:"होम", nav_assess:"प्री-असेसमेंट", nav_training:"ट्रेनिंग प्लान", nav_recall:"डाइट रिकॉल",
+      nav_book:"बुक करें", nav_plan:"⭐ डाइट प्लान", nav_messages:"संदेश", nav_nutri:"न्यूट्रिशनिस्ट कंसोल",
+      home_eyebrow:"एथलीट डैशबोर्ड", home_greeting:"सुप्रभात", home_sub:"आज आपकी न्यूट्रिशन स्थिति यहाँ है।",
+      assess_eyebrow:"अनिवार्य · बुकिंग के लिए ज़रूरी", assess_title:"न्यूट्रिशन प्री-कंसल्टेशन असेसमेंट", assess_sub:"यह आपके न्यूट्रिशनिस्ट को परामर्श से पहले आपकी सेहत, ट्रेनिंग और खान-पान को समझने में मदद करता है। लगभग 4 मिनट लगेंगे — जब तक यह सबमिट न हो, आप स्लॉट बुक नहीं कर सकते।",
+      training_eyebrow:"अनुशंसित · हर कंसल्टेशन पर अपडेट करें", training_title:"साप्ताहिक ट्रेनिंग प्लान", training_sub:"इसे अपडेट रखें ताकि आपका न्यूट्रिशनिस्ट सही समय पर सलाह दे सके।",
+      recall_eyebrow:"अनुशंसित", recall_title:"24-घंटे का डाइट रिकॉल", recall_sub:"एक सामान्य ट्रेनिंग दिन का रिकॉर्ड लिखें, दोनों सेशन सहित।",
+      book_eyebrow:"चरण 4 का 4 · Calendly के माध्यम से", book_title:"परामर्श बुक करें", book_sub:"असेसमेंट, ट्रेनिंग प्लान और डाइट रिकॉल मिल गए — अब आप बुक कर सकते हैं।",
+      plan_title:"आपका न्यूट्रिशन प्लान", plan_sub:"आपके पिछले परामर्श के बाद खुशी बिहानी द्वारा तैयार किया गया।",
+      s1_title:"भाग 1 — खेल, ट्रेनिंग और लक्ष्य", s1_desc:"यह भाग आपके खेल और आपके लक्ष्यों के बारे में बताता है।",
+      s2_title:"भाग 2 — खान-पान की आदतें", s2_desc:"यह बताता है कि आप क्या खाते हैं और आपका खाना आमतौर पर कहाँ से आता है।",
+      s3_title:"भाग 3 — स्वास्थ्य और सप्लीमेंट्स", s3_desc:"यह आपके न्यूट्रिशनिस्ट को सुरक्षित सलाह देने में मदद करता है — एलर्जी, स्वास्थ्य समस्याएँ, और जो आप पहले से ले रहे हैं।",
+      s4_title:"भाग 4 — पैरा-एथलीट के लिए", s4_tag:"केवल ज़रूरत होने पर दिखेगा", s4_desc:"अगर यह आप पर लागू होता है, तो यह हमें आपके लिए सही ऊर्जा और पोषण लक्ष्य बनाने में मदद करता है।",
+      s5_title:"भाग 5 — प्रेरणा और अतिरिक्त जानकारी", s5_desc:"आख़िरी चरण — बताएं कि आप योजना अपनाने के लिए कितने तैयार हैं।",
+      btn_complete_assess:"प्री-असेसमेंट पूरा करें", btn_submit_assess:"असेसमेंट सबमिट करें और ट्रेनिंग प्लान पर जाएं →",
+      btn_save_training:"सेव करें और डाइट रिकॉल पर जाएं →", btn_save_recall:"सेव करें और बुकिंग पर जाएं →",
+      btn_open_calendly:"Calendly लिंक खोलें ↗", btn_export_pdf:"📄 PDF के रूप में डाउनलोड करें", btn_next_section:"अगला भाग →", msg_eyebrow:"सुरक्षित इन-ऐप मैसेजिंग", msg_title:"खुशी बिहानी से चैट करें", msg_sub:"अगर आपके डाइट प्लान या किसी और चीज़ को लेकर कोई सवाल है, तो यहाँ अपने न्यूट्रिशनिस्ट को मैसेज करें, या अतिरिक्त कॉल बुक करें।", btn_book_additional:"📅 अतिरिक्त परामर्श बुक करें", book_note1:"बुकिंग के लिए प्री-असेसमेंट, ट्रेनिंग प्लान और डाइट रिकॉल पूरा करें।", book_card_title:"बुक करें, रीशेड्यूल करें या रद्द करें", book_card_desc:"नीचे दिए Calendly लिंक पर क्लिक करके अपने न्यूट्रिशनिस्ट के साथ अपॉइंटमेंट बुक, रीशेड्यूल या रद्द करें — सारी बुकिंग सीधे Calendly पर होती है, ऐप में अलग स्लॉट चुनने की ज़रूरत नहीं।", book_note2:"नो-शो नीति: अगर आप तय समय से 10 मिनट के अंदर शामिल नहीं होते, तो अपॉइंटमेंट अपने आप नो-शो हो जाएगी और समाप्त हो जाएगी। आपको नया स्लॉट बुक करना होगा।",
+      voice_press:"अब, इस नाम वाला बटन दबाएँ —",
+      home_sub_kid:"आज अपने खाने और सेहत के लिए क्या करना है, यहाँ देखें।",
+      assess_title_kid:"आपके बारे में कुछ सवाल", assess_sub_kid:"हर सवाल पर टैप करके अपना जवाब चुनें। जल्दी मत करें — जब तक यह पूरा नहीं होगा, आप अपॉइंटमेंट बुक नहीं कर पाएंगे।",
+      training_sub_kid:"अपने हफ्ते के हर दिन की ट्रेनिंग बताएं — किस समय ट्रेनिंग करते हैं, और किस तरह की ट्रेनिंग है।",
+      recall_title_kid:"कल आपने क्या खाया?", recall_sub_kid:"यहाँ आपको बताना है कि कल आपने क्या खाया और पिया — नाश्ता, लंच, डिनर, और ट्रेनिंग के आसपास कुछ, जैसे प्रैक्टिस से पहले या बाद में शेक। सब कुछ याद करने की कोशिश करें, छोटी चीज़ें भी जैसे बिस्किट या जूस! अगर आप कोई विटामिन या सप्लीमेंट लेते हैं, तो वो भी बताएं।",
+      book_sub_kid:"सब कुछ पूरा हो गया! अब अपने न्यूट्रिशनिस्ट से बात करने का समय चुनें।",
+      plan_sub_kid:"यह आपका खाने का प्लान है, खुशी ने खासकर आपके लिए बनाया है।",
+      s1_desc_kid:"अपने खेल के बारे में बताएं, कितना ट्रेनिंग करते हैं, ट्रेनिंग के दौरान कैसा महसूस करते हैं, और आप क्या बेहतर करना चाहते हैं।",
+      s2_desc_kid:"बताएं आप क्या खाते हैं और खाना कहाँ से आता है।",
+      s3_desc_kid:"बताएं अगर आपको किसी चीज़ से एलर्जी है, कभी पेट खराब होता है, या आप कोई विटामिन या दवा लेते हैं, ताकि हम आपका ध्यान रख सकें।",
+      s4_desc_kid:"अगर आप खेलने या चलने में मदद के लिए कोई उपकरण इस्तेमाल करते हैं, तो यहाँ बताएं। अगर नहीं, तो बस 'लागू नहीं' चुनें और आगे बढ़ें।",
+      s5_desc_kid:"आख़िरी सवाल! बताएं आप नया प्लान अपनाने के लिए कितने तैयार हैं, और कुछ भी जो आप अपने न्यूट्रिशनिस्ट को बताना चाहते हैं।",
+      voice_upload_hint:"अगर यह पहले से फ़ाइल में सेव है, तो उसे अपलोड करने के लिए एक अलग बटन है।",
+      mascot_bubble:"मुझे टैप करें!",
+      login_announce:"आप साइन-इन पेज पर हैं। जारी रखने के लिए एथलीट या न्यूट्रिशनिस्ट चुनें, फिर अगर आपका पहले से खाता है तो साइन इन करें, या नए हैं तो साइन अप करें।",
+      q_phase_label:"मौजूदा ट्रेनिंग फेज़ / ब्लॉक", phase_precomp:"प्री-कॉम्पिटिशन", phase_off:"ऑफ-सीज़न", phase_taper:"टेपर",
+      nutri_h4_update:"डाइट प्लान अपडेट करें", nutri_upload_plan_label:"अपडेटेड डाइट प्लान अपलोड करें", nutri_publish_btn:"नया प्लान वर्ज़न प्रकाशित करें (एथलीट को सूचित किया जाएगा)",
+      nutri_h4_request:"दस्तावेज़ मांगें", nutri_req_blood:"अपडेटेड ब्लड रिपोर्ट", nutri_req_bca:"BCA", nutri_req_training:"ट्रेनिंग प्लान", nutri_req_perf:"परफॉर्मेंस टेस्टिंग रिपोर्ट",
+      fu_compliance_label:"प्लान का पालन", fu_good:"अच्छा", fu_partial:"आंशिक", fu_poor:"खराब",
+      fu_bodyweight_label:"शरीर के वज़न / संरचना में बदलाव", fu_stable:"स्थिर", fu_increased:"बढ़ा", fu_decreased:"घटा",
+      fu_loadchange_label:"ट्रेनिंग लोड में बदलाव", fu_increased2:"बढ़ा", fu_stable2:"स्थिर", fu_decreased2:"घटा",
+      fu_medical_label:"मेडिकल अपडेट / चोटें", fu_none:"कोई नहीं", fu_minor:"मामूली समस्या", fu_referral:"डॉक्टर के पास भेजने की ज़रूरत",
+      fu_gi_label:"पेट से जुड़ी समस्याएं", fu_none2:"कोई नहीं", fu_occasional:"कभी-कभी", fu_frequent:"बार-बार",
+      fu_recovery_label:"रिकवरी की स्थिति", fu_good2:"अच्छी", fu_fair:"ठीक-ठाक", fu_poor2:"खराब",
+      fu_compsched_label:"प्रतियोगिता कार्यक्रम", fu_none_up:"जल्द कोई नहीं", fu_within2w:"2 हफ्तों के अंदर", fu_inseason:"सीज़न में / बार-बार",
+      fu_progress_label:"लक्ष्य की ओर कुल प्रगति", fu_ontrack:"सही राह पर", fu_ahead:"लक्ष्य से आगे", fu_behind:"लक्ष्य से पीछे",
+      fu_barriers_label:"पालन में रुकावटें", fu_busy:"व्यस्त शेड्यूल", fu_travel:"यात्रा", fu_lowapp:"कम भूख", fu_forgot:"भूल गए", fu_financial:"आर्थिक तंगी", fu_none3:"कोई नहीं",
+      fu_decision:"फैसला", fu_continue:"मौजूदा प्लान जारी रखें", fu_modify:"मौजूदा प्लान बदलें", fu_newstrat:"नई न्यूट्रिशन रणनीति",
+      fu_save_btn:"रिव्यू सेव करें और अगला फॉलो-अप शेड्यूल करें",
+      q_sport_label:"खेल और कितने साल से खेल रहे हैं", q_hours_label:"रोज़ाना औसत ट्रेनिंग घंटे",
+      q_hours_24:"2–4 घंटे", q_hours_lt1:"1 घंटे से कम", q_hours_12:"1–2 घंटे", q_hours_gt4:"4 घंटे से ज़्यादा",
+      q_energy_label:"ट्रेनिंग के दौरान ऊर्जा स्तर", q_energy_tired:"कभी-कभी थकान होती है", q_energy_high:"पूरे समय ऊर्जावान रहता/रहती हूं", q_energy_low:"अक्सर बहुत थकान होती है",
+      q_intensity_label:"औसत ट्रेनिंग तीव्रता", q_intensity_low:"कम", q_intensity_mod:"मध्यम", q_intensity_high:"अधिक", q_intensity_vhigh:"बहुत अधिक",
+      q_goal_label:"अभी आपका मुख्य लक्ष्य", q_goal_recovery:"सेशन के बीच तेज़ी से रिकवरी", q_goal_energy:"लंबे सेशन के लिए ऊर्जा बढ़ाना",
+      q_goal_nerves:"मैच के दिन की घबराहट/पाचन संभालना", q_goal_balance:"स्कूल और खेल की ऊर्जा में संतुलन", q_goal_period:"पीरियड साइकिल संभालना",
+      q_goal_lean:"मांसपेशियां बढ़ाना / फैट कम करना", q_goal_other:"अन्य",
+      q_dietpref_label:"मुख्य खान-पान पसंद", q_diet_veg:"शुद्ध शाकाहारी", q_diet_vegegg:"शाकाहारी + अंडा", q_diet_nonveg:"मांसाहारी", q_diet_vegan:"वीगन", q_diet_regional:"क्षेत्रीय/विशेष प्रतिबंध (जैसे जैन)",
+      q_mealsource_label:"रोज़ाना का ज़्यादातर खाना कहाँ से आता है?", q_ms_hostel:"हॉस्टल / स्पोर्ट्स एकेडमी मेस", q_ms_home:"घर का बना खाना", q_ms_outside:"अक्सर बाहर का खाना / डिलीवरी",
+      q_allergy_label:"जानी-मानी खाद्य एलर्जी या मेडिकल स्थिति", q_allergy_none:"कोई नहीं", q_allergy_dairy:"डेयरी / लैक्टोज़ असहिष्णुता", q_allergy_nuts:"मेवे / मूंगफली", q_allergy_gluten:"ग्लूटेन / गेहूं संवेदनशीलता", q_allergy_medical:"मेडिकल स्थिति (अस्थमा, डायबिटीज़, थायरॉइड)",
+      q_gi_label:"बार-बार होने वाली पाचन (GI) समस्याएं", q_gi_none:"कोई नहीं", q_gi_diarrhoea:"दस्त", q_gi_constipation:"कब्ज़", q_gi_nausea:"जी मिचलाना", q_gi_acidity:"एसिडिटी / एसिड रिफ्लक्स", q_gi_other:"अन्य",
+      q_supp_label:"वर्तमान दवाएं, विटामिन या सप्लीमेंट्स", q_supp_whey:"व्हे / प्लांट प्रोटीन", q_supp_perf:"परफॉर्मेंस (क्रिएटिन, इलेक्ट्रोलाइट्स)", q_supp_vitamins:"डॉक्टर द्वारा बताए विटामिन/मिनरल्स", q_supp_ayur:"आयुर्वेदिक (अश्वगंधा, शिलाजीत)", q_supp_none:"कोई नहीं",
+      q_impair_label:"अक्षमता का प्रकार", q_impair_na:"लागू नहीं", q_impair_phys:"शारीरिक अक्षमता", q_impair_visual:"दृष्टि अक्षमता", q_impair_intel:"बौद्धिक अक्षमता",
+      q_device_label:"रोज़मर्रा या ट्रेनिंग में इस्तेमाल होने वाला सहायक उपकरण", q_device_none:"कोई नहीं", q_device_wheelchair:"व्हीलचेयर", q_device_prosthesis:"कृत्रिम अंग", q_device_crutches:"बैसाखी", q_device_orthosis:"ऑर्थोसिस / ब्रेस", q_device_other:"अन्य",
+      q_s4_hint:"जो एथलीट \"लागू नहीं\" चुनते हैं, उनके लिए यह भाग अपने आप छिप जाता है।",
+      q_commit_label:"रोज़ाना खान-पान बदलने के लिए तत्परता", q_commit_ready:"सुझाई गई योजना पूरी तरह अपनाने को तैयार", q_commit_simple:"आसान, चरण-दर-चरण तरीका चाहिए", q_commit_worried:"कोशिश करना चाहते हैं, पर पसंदीदा खाने की चिंता है",
+      q_notes_label:"क्या कुछ और है जो आपका न्यूट्रिशनिस्ट जानना चाहिए?", q_file_label:"फ़ाइल जोड़ें (वैकल्पिक)", q_promise_label:"मैं ध्यान से, ईमानदारी से और सीखने के लिए तैयार होकर आऊंगा/आऊंगी।",
+      voice_nudge:"बस याद दिला रहे हैं — जब आप तैयार हों, यह बटन दबाएँ —",
+    },
+    ta: {
+      nav_home:"முகப்பு", nav_assess:"முன்-மதிப்பீடு", nav_training:"பயிற்சி திட்டம்", nav_recall:"உணவு பதிவு",
+      nav_book:"முன்பதிவு", nav_plan:"⭐ உணவு திட்டம்", nav_messages:"செய்திகள்", nav_nutri:"நியூட்ரிஷனிஸ்ட் பணியிடம்",
+      home_eyebrow:"விளையாட்டு வீரர் டாஷ்போர்டு", home_greeting:"காலை வணக்கம்", home_sub:"இன்றைய உங்கள் ஊட்டச்சத்து நிலை இங்கே.",
+      assess_eyebrow:"கட்டாயம் · முன்பதிவுக்கு தேவை", assess_title:"ஊட்டச்சத்து முன்-ஆலோசனை மதிப்பீடு", assess_sub:"இது உங்கள் ஆலோசனைக்கு முன் உங்கள் உடல்நலம், பயிற்சி மற்றும் உணவு பின்னணியை உங்கள் நியூட்ரிஷனிஸ்ட் புரிந்துகொள்ள உதவுகிறது. சுமார் 4 நிமிடங்கள் ஆகும் — இதை சமர்ப்பிக்காமல் நீங்கள் நேரம் முன்பதிவு செய்ய முடியாது.",
+      training_eyebrow:"பரிந்துரைக்கப்படுகிறது · ஒவ்வொரு ஆலோசனையிலும் புதுப்பிக்கவும்", training_title:"வாராந்திர பயிற்சி திட்டம்", training_sub:"இதை புதுப்பித்து வையுங்கள், உங்கள் நியூட்ரிஷனிஸ்ட் சரியான நேரத்தில் வழிகாட்ட.",
+      recall_eyebrow:"பரிந்துரைக்கப்படுகிறது", recall_title:"24-மணி நேர உணவு பதிவு", recall_sub:"ஒரு வழக்கமான பயிற்சி நாளை பதிவு செய்யவும், இரு அமர்வுகளும் சேர்த்து.",
+      book_eyebrow:"படி 4 / 4 · Calendly வழியாக", book_title:"ஆலோசனை முன்பதிவு செய்யவும்", book_sub:"மதிப்பீடு, பயிற்சி திட்டம், உணவு பதிவு கிடைத்தது — இப்போது முன்பதிவு செய்யலாம்.",
+      plan_title:"உங்கள் ஊட்டச்சத்து திட்டம்", plan_sub:"உங்கள் கடைசி ஆலோசனைக்குப் பிறகு குஷி பிஹானி தயாரித்தது.",
+      s1_title:"பகுதி 1 — விளையாட்டு, பயிற்சி & இலக்குகள்", s1_desc:"இந்த பகுதி உங்கள் விளையாட்டு மற்றும் இலக்குகள் பற்றி கூறுகிறது.",
+      s2_title:"பகுதி 2 — உணவுப் பழக்கங்கள்", s2_desc:"நீங்கள் என்ன சாப்பிடுகிறீர்கள், உணவு பொதுவாக எங்கிருந்து வருகிறது என்பதை இது கூறுகிறது.",
+      s3_title:"பகுதி 3 — உடல்நலம் & சப்ளிமெண்ட்ஸ்", s3_desc:"ஒவ்வாமை, உடல்நல பிரச்சனைகள் மற்றும் நீங்கள் ஏற்கெனவே எடுத்துக்கொள்வது பற்றி இது உங்கள் நியூட்ரிஷனிஸ்ட்டுக்கு உதவுகிறது.",
+      s4_title:"பகுதி 4 — பாரா-வீரர்களுக்கு", s4_tag:"தேவைப்பட்டால் மட்டும் காட்டப்படும்", s4_desc:"இது உங்களுக்கு பொருந்தினால், சரியான ஆற்றல் மற்றும் ஊட்டச்சத்து இலக்குகளை வடிவமைக்க உதவும்.",
+      s5_title:"பகுதி 5 — ஊக்கம் & கூடுதல் தகவல்", s5_desc:"கடைசி படி — திட்டத்தை பின்பற்ற எவ்வளவு தயாராக உள்ளீர்கள் என்று கூறுங்கள்.",
+      btn_complete_assess:"முன்-மதிப்பீட்டை முடிக்கவும்", btn_submit_assess:"மதிப்பீட்டை சமர்ப்பித்து பயிற்சி திட்டத்திற்கு செல்லவும் →",
+      btn_save_training:"சேமித்து உணவு பதிவுக்கு செல்லவும் →", btn_save_recall:"சேமித்து முன்பதிவுக்கு செல்லவும் →",
+      btn_open_calendly:"Calendly இணைப்பை திறக்கவும் ↗", btn_export_pdf:"📄 PDF ஆக பதிவிறக்கவும்", btn_next_section:"அடுத்த பகுதி →", msg_eyebrow:"பாதுகாப்பான ஆப் செய்திகள்", msg_title:"குஷி பிஹானியுடன் அரட்டை", msg_sub:"உங்கள் உணவு திட்டம் அல்லது வேறு எதைப் பற்றியும் சந்தேகம் இருந்தால், இங்கே உங்கள் நியூட்ரிஷனிஸ்ட்டுக்கு மெசேஜ் அனுப்பலாம், அல்லது கூடுதல் அழைப்பை முன்பதிவு செய்யலாம்.", btn_book_additional:"📅 கூடுதல் ஆலோசனையை முன்பதிவு செய்யவும்", book_note1:"முன்பதிவு செய்ய முன்-மதிப்பீடு, பயிற்சி திட்டம் மற்றும் உணவு பதிவை முடிக்கவும்.", book_card_title:"முன்பதிவு, மாற்றம் அல்லது ரத்து செய்யவும்", book_card_desc:"கீழே உள்ள Calendly இணைப்பை கிளிக் செய்து உங்கள் நியூட்ரிஷனிஸ்ட்டுடன் உங்கள் நேரத்தை முன்பதிவு, மாற்றம் அல்லது ரத்து செய்யவும் — அனைத்தும் Calendly வழியாகவே நடக்கும்.", book_note2:"வராத நிலை கொள்கை: குறிப்பிட்ட நேரத்திலிருந்து 10 நிமிடங்களுக்குள் நீங்கள் இணையவில்லை என்றால், அந்த நேரம் தானாகவே ரத்து செய்யப்படும். நீங்கள் புதிய நேரத்தை முன்பதிவு செய்ய வேண்டும்.",
+      voice_press:"இப்போது, இந்தப் பெயருள்ள பொத்தானை அழுத்தவும் —",
+      home_sub_kid:"இன்று உங்கள் உணவுக்காக என்ன செய்ய வேண்டும் என்று இங்கே பாருங்கள்.",
+      assess_title_kid:"உங்களைப் பற்றி சில கேள்விகள்", assess_sub_kid:"ஒவ்வொரு கேள்விக்கும் பொருந்தும் பதிலை தட்டவும். அவசரப்பட வேண்டாம் — இது முடியும் வரை நேரம் முன்பதிவு செய்ய முடியாது.",
+      training_sub_kid:"வாரத்தின் ஒவ்வொரு நாளும் உங்கள் பயிற்சியை சொல்லுங்கள் — எந்த நேரத்தில் பயிற்சி செய்கிறீர்கள், எந்த வகை பயிற்சி என்பதையும்.",
+      recall_title_kid:"நேற்று நீங்கள் என்ன சாப்பிட்டீர்கள்?", recall_sub_kid:"இங்கே நீங்கள் நேற்று என்ன சாப்பிட்டீர்கள், குடித்தீர்கள் என்று சொல்ல வேண்டும் — காலை உணவு, மதிய உணவு, இரவு உணவு, மற்றும் பயிற்சிக்கு முன்/பின் ஷேக் போன்றவை. எல்லாம் நினைவில் வைத்துக் கொள்ள முயற்சி செய்யுங்கள், பிஸ்கட் அல்லது ஜூஸ் போன்ற சிறிய விஷயங்களும் கூட! நீங்கள் விட்டமின் அல்லது சப்ளிமெண்ட் எடுத்துக்கொண்டால், அதுவும் சொல்லுங்கள்.",
+      book_sub_kid:"எல்லாம் முடிந்தது! இப்போது உங்கள் நியூட்ரிஷனிஸ்ட்டிடம் பேச ஒரு நேரத்தை தேர்வு செய்யுங்கள்.",
+      plan_sub_kid:"இது உங்களுக்காக மட்டும் குஷி தயார் செய்த உணவு திட்டம்.",
+      s1_desc_kid:"உங்கள் விளையாட்டைப் பற்றி சொல்லுங்கள், எவ்வளவு பயிற்சி செய்கிறீர்கள், பயிற்சியின் போது எப்படி உணர்கிறீர்கள், நீங்கள் எதில் சிறப்பாக இருக்க விரும்புகிறீர்கள்.",
+      s2_desc_kid:"நீங்கள் என்ன சாப்பிடுகிறீர்கள், உணவு எங்கிருந்து வருகிறது என்று சொல்லுங்கள்.",
+      s3_desc_kid:"உங்களுக்கு ஏதேனும் ஒவ்வாமை இருந்தால், வயிறு சரியில்லாமல் இருந்தால், அல்லது நீங்கள் விட்டமின் அல்லது மருந்து எடுத்துக்கொண்டால் சொல்லுங்கள், அப்போதுதான் உங்களை பாதுகாப்பாக வைக்க முடியும்.",
+      s4_desc_kid:"நீங்கள் விளையாட அல்லது நகர உதவும் ஏதேனும் உபகரணத்தை பயன்படுத்தினால், அதைப் பற்றி இங்கே சொல்லுங்கள். இல்லையென்றால், 'பொருந்தாது' என்பதைத் தேர்ந்தெடுத்து தொடருங்கள்.",
+      s5_desc_kid:"கடைசி கேள்வி! புதிய திட்டத்தை பின்பற்ற நீங்கள் எவ்வளவு தயாராக இருக்கிறீர்கள், மற்றும் உங்கள் நியூட்ரிஷனிஸ்ட்டிடம் சொல்ல வேண்டியது ஏதேனும் இருந்தால் சொல்லுங்கள்.",
+      voice_upload_hint:"இது ஏற்கனவே கோப்பாக சேமிக்கப்பட்டிருந்தால், அதை பதிவேற்ற தனி பொத்தான் உள்ளது.",
+      mascot_bubble:"என்னைத் தட்டுங்கள்!",
+      login_announce:"நீங்கள் சைன்-இன் பக்கத்தில் இருக்கிறீர்கள். தொடர அத்லீட் அல்லது நியூட்ரிஷனிஸ்ட் என்பதைத் தேர்ந்தெடுக்கவும், பிறகு உங்களிடம் ஏற்கனவே கணக்கு இருந்தால் சைன் இன் செய்யவும், புதியவராக இருந்தால் சைன் அப் செய்யவும்.",
+      q_phase_label:"தற்போதைய பயிற்சி கட்டம்", phase_precomp:"போட்டிக்கு முந்தைய கட்டம்", phase_off:"ஆஃப்-சீசன்", phase_taper:"டேப்பர்",
+      voice_nudge:"நினைவூட்டல் — நீங்கள் தயாராக இருக்கும்போது, இந்தப் பொத்தானை அழுத்தவும் —",
+    },
+  };
+  let currentLang = 'en';
+  function setLang(lang){
+    currentLang = lang;
+    document.querySelectorAll('.langBtn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    const isKid = document.body.classList.contains('simple-mode');
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.dataset.i18n;
+      const dict = I18N[lang] || I18N.en;
+      let val;
+      if(isKid && dict[key+'_kid'] !== undefined){
+        val = dict[key+'_kid'];
+      } else {
+        val = dict[key];
+      }
+      if(val !== undefined) el.textContent = val;
+    });
+    document.documentElement.lang = lang;
+    updateMascotBubble();
+  }
+
+  let userAgeBand = '18–24';
+  let userHasDisability = false; // no onboarding question sets this anymore — see handoff notes
+  let isParaAthlete = false;
+
+  function finishOnboarding(){
+    const ageChip = document.querySelector('#onboardStep .chip[data-group="ageband"].sel');
+    const langChip = document.querySelector('#onboardStep .chip[data-group="onboardlang"].sel');
+    const paraChip = document.querySelector('#onboardStep .chip[data-group="paraathlete"].sel');
+
+    userAgeBand = ageChip ? ageChip.textContent : '18–24';
+    isParaAthlete = paraChip ? paraChip.textContent === 'Yes' : false;
+    const chosenLang = langChip ? langChip.dataset.val : 'en';
+
+    document.body.classList.toggle('simple-mode', userAgeBand === '10–13');
+    setLang(chosenLang);
+    updateMascotBubble();
+    updateParaAthleteVisibility();
+
+    document.getElementById('loginOverlay').style.display = 'none';
+    if(userAgeBand === '10–13'){
+      document.getElementById('mascotFab').style.display = 'flex';
+      document.getElementById('floatSpeakBtn').style.display = 'none';
+    } else {
+      document.getElementById('floatSpeakBtn').style.display = 'flex';
+      document.getElementById('mascotFab').style.display = 'none';
+    }
+    showView('home');
+
+    const banner = document.getElementById('youngUserBanner');
+    if(banner) banner.style.display = (userAgeBand === '10–13') ? 'block' : 'none';
+  }
+
+  function updateParaAthleteVisibility(){
+    const tabBtn = document.querySelector('#assessTabs [data-sub="a4"]');
+    const motivBtn = document.querySelector('#assessTabs [data-sub="a5"]');
+    if(tabBtn) tabBtn.style.display = isParaAthlete ? '' : 'none';
+    if(motivBtn) motivBtn.textContent = isParaAthlete ? '5. Motivation' : '4. Motivation';
+    const s3NextBtn = document.querySelector('#a3 .btn.secondary');
+    if(s3NextBtn){
+      s3NextBtn.setAttribute('onclick', isParaAthlete
+        ? "document.getElementById('assessTabs').querySelector('[data-sub=a4]').click()"
+        : "document.getElementById('assessTabs').querySelector('[data-sub=a5]').click()");
+    }
+  }
+
+  let cachedVoices = [];
+  function loadVoices(){ cachedVoices = window.speechSynthesis.getVoices(); }
+  if('speechSynthesis' in window){
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function pickVoice(langCode){
+    if(!cachedVoices.length) cachedVoices = window.speechSynthesis.getVoices();
+    let voice = cachedVoices.find(v=>v.lang === langCode);
+    if(!voice){
+      const prefix = langCode.split('-')[0];
+      voice = cachedVoices.find(v=>v.lang && v.lang.toLowerCase().startsWith(prefix));
+    }
+    return voice || null;
+  }
+
+  function setMascotTalking(on){
+    const el = document.getElementById('mascotFab');
+    if(el) el.classList.toggle('talking', on);
+  }
+
+  function speak(text){
+    if(!('speechSynthesis' in window)){ toast('Voice not supported on this device'); return; }
+    window.speechSynthesis.cancel();
+    isReadAloudActive = true;
+    // Strip decorative separator dots so they're never read aloud as a literal word/character
+    text = text.replace(/\s*·\s*/g, ', ');
+    const nativeLangCode = currentLang === 'hi' ? 'hi-IN' : currentLang === 'ta' ? 'ta-IN' : 'en-IN';
+    if(currentLang === 'en'){
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-IN';
+      const v = pickVoice('en-IN');
+      if(v) utter.voice = v;
+      utter.rate = 0.95; utter.pitch = 1;
+      utter.onstart = ()=>setMascotTalking(true);
+      utter.onend = ()=>{ setMascotTalking(false); isReadAloudActive = false; updateSpeakButtonState(); };
+      utter.onerror = ()=>{ setMascotTalking(false); isReadAloudActive = false; updateSpeakButtonState(); };
+      window.speechSynthesis.speak(utter);
+      updateSpeakButtonState();
+      return;
+    }
+    // For Hindi/Tamil: split into segments so English words (e.g. "Calendly",
+    // people's names) are spoken in English rather than spelled out letter-by-letter.
+    // Pure numbers are NOT treated as English — they're read in the native language.
+    const segments = text.match(/[A-Za-z0-9][A-Za-z0-9 .,'-]*|[^A-Za-z0-9]+/g) || [text];
+    const nativeVoice = pickVoice(nativeLangCode);
+    let skippedNative = false;
+    const utters = [];
+    segments.forEach(seg=>{
+      if(!seg.trim()) return;
+      const isEnglish = /^(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 .,'-]*$/.test(seg);
+      if(!isEnglish && !nativeVoice){
+        // No proper voice for this language on this device — skip rather than
+        // play the text through a mismatched fallback voice (which mispronounces it).
+        skippedNative = true;
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(seg);
+      utter.lang = isEnglish ? 'en-IN' : nativeLangCode;
+      const v = isEnglish ? pickVoice('en-IN') : nativeVoice;
+      if(v) utter.voice = v;
+      utter.rate = 0.95; utter.pitch = 1;
+      utters.push(utter);
+    });
+    if(utters.length){
+      utters[0].onstart = ()=>setMascotTalking(true);
+      utters[utters.length-1].onend = ()=>{ setMascotTalking(false); isReadAloudActive = false; updateSpeakButtonState(); };
+      utters[utters.length-1].onerror = ()=>{ setMascotTalking(false); isReadAloudActive = false; updateSpeakButtonState(); };
+      utters.forEach(u=>window.speechSynthesis.speak(u));
+      updateSpeakButtonState();
+    } else {
+      isReadAloudActive = false;
+      updateSpeakButtonState();
+    }
+    if(skippedNative){
+      toast('No ' + (currentLang==='hi'?'Hindi':'Tamil') + ' voice installed on this device — install one in your device/browser settings for clear playback');
+    }
+  }
+
+  function speakEl(id){
+    const el = document.getElementById(id);
+    if(el) speak(el.textContent);
+  }
+
+  function getPrimaryCTA(container){
+    if(!container) return null;
+    return container.querySelector('.btn:not(.secondary):not(.ghost):not(.sm)');
+  }
+
+  function hasUploadOption(container){
+    if(!container) return false;
+    return !!container.querySelector('input[type="file"]');
+  }
+
+  function speakCurrentPage(){
+    const activeView = document.querySelector('.view.active');
+    if(!activeView) return;
+    const activeSub = activeView.querySelector('.subview.active');
+    const scope = activeSub || activeView;
+    let text = '';
+    const desc = scope.querySelector('.sectiondesc');
+    const head = activeView.querySelector('.pagehead');
+    if(desc){
+      text = desc.innerText;
+    } else if(head){
+      const h1 = head.querySelector('h1');
+      const p = head.querySelector('p');
+      text = [h1 ? h1.innerText : '', p ? p.innerText : ''].filter(Boolean).join('. ');
+    } else {
+      const h1 = activeView.querySelector('h1');
+      if(h1) text = h1.innerText;
+    }
+    if(!text.trim()){ toast('Nothing to read on this page'); return; }
+    if(hasUploadOption(scope)){
+      text += '. ' + (I18N[currentLang] || I18N.en).voice_upload_hint;
+    }
+    const cta = getPrimaryCTA(scope) || (activeSub ? null : getPrimaryCTA(activeView));
+    if(cta){
+      const pressPhrase = (I18N[currentLang] || I18N.en).voice_press;
+      text += '. ' + pressPhrase + ' ' + cta.innerText.trim();
+    }
+    speak(text);
+    scheduleNudge();
+  }
+
+  const clickedCTAs = new WeakSet();
+  document.addEventListener('click', function(e){
+    const btn = e.target.closest('.btn:not(.secondary):not(.ghost):not(.sm)');
+    if(btn) clickedCTAs.add(btn);
+  });
+
+  let nudgeTimer = null;
+  function clearNudgeTimer(){
+    if(nudgeTimer){ clearTimeout(nudgeTimer); nudgeTimer = null; }
+  }
+  function scheduleNudge(){
+    clearNudgeTimer();
+    if(!(userAgeBand === '10–13' || userHasDisability)) return;
+    nudgeTimer = setTimeout(()=>{
+      const activeView = document.querySelector('.view.active');
+      if(!activeView) return;
+      const activeSub = activeView.querySelector('.subview.active');
+      const scope = activeSub || activeView;
+      const cta = getPrimaryCTA(scope) || getPrimaryCTA(activeView);
+      if(cta && !clickedCTAs.has(cta)){
+        const dict = I18N[currentLang] || I18N.en;
+        speak(dict.voice_nudge + ' ' + cta.innerText.trim());
+      }
+    }, 25000);
+  }
+
+  const MASCOT_LINES = {
+    en: {
+      home:"Let's get your check-up ready! 👇", assess:"Answer these questions about you!",
+      a1:"Tell me about your sport! 🏃", a2:"What do you usually eat?", a3:"Any allergies or medicines?",
+      a4:"Only if this applies to you!", a5:"Almost done — last section!",
+      training:"Show me your training week!", recall:"What did you eat yesterday?",
+      book:"Let's pick a time to chat!", plan:"Here's your food plan! 🍎", messages:"Got questions? Ask here!"
+    },
+    hi: {
+      home:"चलो अपना चेक-अप तैयार करें! 👇", assess:"अपने बारे में इन सवालों का जवाब दें!",
+      a1:"अपने खेल के बारे में बताओ! 🏃", a2:"तुम आमतौर पर क्या खाते हो?", a3:"कोई एलर्जी या दवा?",
+      a4:"सिर्फ अगर यह तुम पर लागू हो!", a5:"लगभग हो गया — आख़िरी हिस्सा!",
+      training:"अपना ट्रेनिंग हफ्ता दिखाओ!", recall:"कल तुमने क्या खाया?",
+      book:"बात करने का समय चुनें!", plan:"यह रहा तुम्हारा फ़ूड प्लान! 🍎", messages:"सवाल है? यहाँ पूछो!"
+    },
+    ta: {
+      home:"உங்கள் செக்-அப்பை தயார் செய்வோம்! 👇", assess:"உங்களைப் பற்றிய இந்த கேள்விகளுக்கு பதில் சொல்லுங்கள்!",
+      a1:"உங்கள் விளையாட்டைப் பற்றி சொல்லுங்கள்! 🏃", a2:"நீங்கள் வழக்கமாக என்ன சாப்பிடுவீர்கள்?", a3:"ஒவ்வாமை அல்லது மருந்து ஏதேனும்?",
+      a4:"உங்களுக்கு பொருந்தினால் மட்டும்!", a5:"கிட்டத்தட்ட முடிந்தது — கடைசி பகுதி!",
+      training:"உங்கள் பயிற்சி வாரத்தைக் காட்டுங்கள்!", recall:"நேற்று நீங்கள் என்ன சாப்பிட்டீர்கள்?",
+      book:"பேச ஒரு நேரத்தைத் தேர்வு செய்வோம்!", plan:"இதோ உங்கள் உணவு திட்டம்! 🍎", messages:"கேள்வி இருக்கா? இங்கே கேளுங்கள்!"
+    }
+  };
+
+  function updateMascotBubble(){
+    if(userAgeBand !== '10–13') return;
+    const bubble = document.getElementById('mascotBubble');
+    if(!bubble) return;
+    const activeView = document.querySelector('.view.active');
+    if(!activeView) return;
+    const activeSub = activeView.querySelector('.subview.active');
+    const key = activeSub ? activeSub.id : activeView.id;
+    const dict = MASCOT_LINES[currentLang] || MASCOT_LINES.en;
+    const line = dict[key] || (MASCOT_LINES.en[key] || '');
+    if(line){
+      bubble.textContent = line;
+      bubble.classList.remove('bubblePop');
+      void bubble.offsetWidth;
+      bubble.classList.add('bubblePop');
+    }
+  }
+
+  function maybeAutoNarrate(){
+    const activeView = document.querySelector('.view.active');
+    if(activeView && activeView.id === 'home') return;
+    if(userHasDisability){
+      setTimeout(speakCurrentPage, 500);
+    }
+  }
+
+  const buttons = document.querySelectorAll('#nav button');
+  let isReadAloudActive = false;
+  function stopSpeaking(){
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setMascotTalking(false);
+    isReadAloudActive = false;
+    updateSpeakButtonState();
+  }
+  function updateSpeakButtonState(){
+    const fab = document.getElementById('floatSpeakBtn');
+    if(fab){
+      const label = fab.querySelector('.speakFabLabel');
+      fab.innerHTML = isReadAloudActive ? '🔇 ' : '🔊 ';
+      const span = document.createElement('span');
+      span.className = 'speakFabLabel';
+      span.textContent = isReadAloudActive ? 'Stop' : 'Read aloud';
+      fab.appendChild(span);
+      fab.title = isReadAloudActive ? 'Stop reading' : 'Read this page aloud';
+    }
+  }
+  // Tap to start reading aloud; tap again while it's playing to stop/mute it.
+  function toggleSpeak(){
+    if(isReadAloudActive){
+      stopSpeaking();
+    } else {
+      speakCurrentPage();
+    }
+  }
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopSpeaking(); });
+  window.addEventListener('pagehide', stopSpeaking);
+  window.addEventListener('beforeunload', stopSpeaking);
+
+  function showView(id){
+    stopSpeaking();
+    clearNudgeTimer();
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    buttons.forEach(b=>b.classList.toggle('active', b.dataset.view===id));
+    if(id === 'plan') showCurrentVersion();
+    window.scrollTo({top:0,behavior:'smooth'});
+    maybeAutoNarrate();
+    updateMascotBubble();
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+  function wireSubtabs(containerId){
+    const container = document.getElementById(containerId);
+    const subBtns = container.querySelectorAll('button');
+    subBtns.forEach(b=>{
+      b.addEventListener('click',()=>{
+        stopSpeaking();
+        clearNudgeTimer();
+        subBtns.forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        container.parentElement.querySelectorAll('.subview').forEach(v=>v.classList.remove('active'));
+        document.getElementById(b.dataset.sub).classList.add('active');
+        window.scrollTo({top:0,behavior:'smooth'});
+        maybeAutoNarrate();
+        updateMascotBubble();
+      });
+    });
+  }
+  wireSubtabs('assessTabs');
+  wireSubtabs('nutriTabs');
+  updateParaAthleteVisibility();
+
+  document.querySelectorAll('.chip:not(.qr)').forEach(c=>c.addEventListener('click',()=>{
+    const group = c.dataset.group;
+    if(group){
+      document.querySelectorAll('.chip[data-group="'+group+'"]').forEach(sib=>sib.classList.remove('sel'));
+      c.classList.add('sel');
+    } else {
+      c.classList.toggle('sel');
+    }
+  }));
+  document.querySelectorAll('.slot:not(.taken)').forEach(s=>{
+    s.addEventListener('click',()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');});
+  });
+  function switchAuthTab(tab){
+    document.getElementById('signinTabBtn').classList.toggle('active', tab==='signin');
+    document.getElementById('signupTabBtn').classList.toggle('active', tab==='signup');
+    document.getElementById('signinForm').style.display = tab==='signin' ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = tab==='signup' ? 'block' : 'none';
+  }
+
+  function initialsOf(name){
+    const parts = name.trim().split(' ').filter(Boolean);
+    return ((parts[0]?.[0]||'A') + (parts[1]?.[0]||'')).toUpperCase();
+  }
+
+  // Sign In = returning user. Role is auto-detected instead of asked upfront (demo heuristic
+  // only — see hint text in the sign-in form). Returning users skip onboarding entirely and
+  // land straight on their regular dashboard.
+  function doSignIn(){
+    const email = document.getElementById('siEmail').value.trim();
+    if(!email){ toast('Enter your email to sign in'); return; }
+    if(/khushi|nutritionist/i.test(email)){
+      loginAs('nutritionist', 'Khushi Bihani', 'KB', true);
+    } else {
+      const name = email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g, ch=>ch.toUpperCase()) || 'Athlete';
+      loginAs('athlete', name, initialsOf(name), true);
+    }
+  }
+
+  // Sign Up = new user, self-serve Athlete accounts only (Nutritionist accounts are
+  // provisioned by the Acrophase team). New users see the onboarding/welcome flow.
+  function doSignUp(){
+    const name = document.getElementById('suName').value.trim();
+    const email = document.getElementById('suEmail').value.trim();
+    if(!name || !email){ toast('Enter your name and email to sign up'); return; }
+    loginAs('athlete', name, initialsOf(name), false);
+  }
+
+  function backToRoleStep(){
+    document.getElementById('athleteStep').style.display = 'block';
+    document.getElementById('onboardStep').style.display = 'none';
+    switchAuthTab('signin');
+  }
+  function openLogin(){
+    stopSpeaking();
+    backToRoleStep();
+    document.getElementById('loginOverlay').style.display = 'flex';
+    if(userHasDisability){
+      const dict = I18N[currentLang] || I18N.en;
+      setTimeout(()=>speak(dict.login_announce), 400);
+    }
+  }
+  let currentAthleteFirst = 'Meera';
+
+  function filterNavByRole(role){
+    document.querySelectorAll('#nav button').forEach(b=>{
+      const isNutriBtn = b.dataset.view === 'nutri';
+      b.style.display = (role === 'nutritionist')
+        ? (isNutriBtn ? '' : 'none')
+        : (isNutriBtn ? 'none' : '');
+    });
+  }
+
+  // isReturning: true for Sign In (existing user, skip straight to dashboard with sensible
+  // defaults since this demo has no persisted account data), false for Sign Up (new user,
+  // show the onboarding/welcome questions first).
+  function loginAs(role, name, init, isReturning){
+    document.getElementById('loginOverlay').style.display = 'none';
+    progress = { assessment:false, training:false, recall:false };
+    const av = document.getElementById('avatarInit');
+    const who = document.getElementById('whoami');
+    if(role === 'nutritionist'){
+      const nName = name || 'Khushi Bihani';
+      const nInit = init || 'KB';
+      av.textContent = nInit;
+      who.textContent = 'Nutritionist: ' + nName;
+      document.getElementById('nutriConsoleName').textContent = nName;
+      filterNavByRole('nutritionist');
+      document.getElementById('floatSpeakBtn').style.display = 'flex';
+      showView('nutri');
+    } else {
+      av.textContent = init;
+      who.textContent = 'Athlete: ' + name;
+      currentAthleteFirst = name.split(' ')[0];
+      document.getElementById('homeAthleteName').textContent = currentAthleteFirst;
+      document.getElementById('planAthleteName').textContent = name;
+      resetChat(currentAthleteFirst);
+      filterNavByRole('athlete');
+      if(isReturning){
+        // Returning athlete: skip onboarding, go straight to their regular dashboard
+        // with default (adult, English, non-para-athlete) preferences.
+        userAgeBand = '18–24';
+        isParaAthlete = false;
+        document.body.classList.remove('simple-mode');
+        document.getElementById('mascotFab').style.display = 'none';
+        document.getElementById('floatSpeakBtn').style.display = 'flex';
+        updateParaAthleteVisibility();
+        const banner = document.getElementById('youngUserBanner');
+        if(banner) banner.style.display = 'none';
+        showView('home');
+      } else {
+        // New athlete: show the welcome/onboarding step before their first dashboard view.
+        const welcome = document.getElementById('onboardWelcome');
+        if(welcome) welcome.textContent = 'Welcome to Acrophase, ' + currentAthleteFirst + '! Just a few quick questions so we can set the app up right for you.';
+        document.getElementById('loginOverlay').style.display = 'flex';
+        document.getElementById('athleteStep').style.display = 'none';
+        document.getElementById('onboardStep').style.display = 'block';
+      }
+    }
+  }
+
+  function resetChat(firstName){
+    const log = document.getElementById('chatlog');
+    if(!log) return;
+    if(firstName === 'Meera'){
+      log.innerHTML =
+        '<div class="msg in">Hi Meera! Your v3 plan is up — let me know if the post-session shake timing works with your schedule.<span class="t">10:12 AM</span></div>'+
+        '<div class="msg out">Works well, thank you! Quick q — can I swap paneer for tofu on non-training days?<span class="t">10:20 AM</span></div>'+
+        '<div class="msg in">Yes, that\'s fine — similar protein profile. I\'ll note it on your plan.<span class="t">10:24 AM</span></div>';
+    } else {
+      log.innerHTML =
+        '<div class="msg in">Hi '+firstName+'! Let me know if you have any questions before our next consultation.<span class="t">9:00 AM</span></div>';
+    }
+  }
+
+  function addSupplementRow(btn){
+    const tbody = document.getElementById('supplementTable').querySelector('tbody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td><button class="btn secondary sm" onclick="addSupplementRow(this)">+</button></td>';
+    tbody.appendChild(tr);
+  }
+
+  function publishPlan(){
+    const fileInput = document.getElementById('publishFileInput');
+    if(!fileInput.files || fileInput.files.length === 0){
+      toast('Please upload a diet plan file before publishing');
+      return;
+    }
+    toast('v4 published — ' + currentAthleteFirst + ' notified');
+  }
+
+  // Retention policy (per Khushi, 1 Aug): keep only the current version + 2 most recent
+  // previous versions (max 3 total, shown above as v3/v2/v1). This mockup's version list is
+  // static demo data, so there's nothing to prune here — but a real backend should enforce
+  // this cap when a new version is published (drop the oldest once more than 3 exist).
+  const VERSION_NOTES = {
+    v1: 'Baseline plan — standard portions, no supplements included yet. Created before first consultation.',
+    v2: 'Increased post-training protein portions after fatigue reported. Added Vitamin D3 supplement.',
+  };
+  function showArchivedVersion(v){
+    document.getElementById('currentMenuCard').style.display = 'none';
+    document.getElementById('archivedVersionCard').style.display = 'block';
+    document.getElementById('archivedVersionTitle').textContent =
+      v === 'v1' ? 'Viewing v1 — baseline (03 Aug)' : 'Viewing v2 (18 Jun)';
+    document.getElementById('archivedVersionNote').textContent = VERSION_NOTES[v];
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function showCurrentVersion(){
+    document.getElementById('archivedVersionCard').style.display = 'none';
+    document.getElementById('currentMenuCard').style.display = 'block';
+  }
+
+  function filterAthletes(){
+    const q = document.getElementById('athleteSearch').value.toLowerCase();
+    const status = document.getElementById('assessFilter').value;
+    document.querySelectorAll('#athleteTable tbody tr').forEach(row=>{
+      const name = (row.dataset.name || '').toLowerCase();
+      const st = row.dataset.status || '';
+      const matchName = name.includes(q);
+      const matchStatus = !status || st === status;
+      row.style.display = (matchName && matchStatus) ? '' : 'none';
+    });
+  }
+
+  function quickFill(text){
+    document.getElementById('chatInput').value = text;
+  }
+
+  let progress = { assessment:false, training:false, recall:false };
+
+  function tryConfirmBooking(){
+    const missing = [];
+    if(!progress.assessment) missing.push('Pre-Consultation Assessment');
+    if(!progress.training) missing.push('Weekly Training Plan');
+    if(!progress.recall) missing.push('24-Hour Dietary Recall');
+    if(missing.length){
+      document.getElementById('bookingBlockList').innerHTML = missing.map(m=>'<li>'+m+'</li>').join('');
+      document.getElementById('bookingBlockModal').style.display = 'flex';
+    } else {
+      window.open('https://calendly.com/khushibihani-htic/30min', '_blank');
+    }
+  }
+  function closeBookingBlock(){
+    document.getElementById('bookingBlockModal').style.display = 'none';
+  }
+
+  // Toast confirmations
+  function toast(msg){
+    let t = document.getElementById('toastEl');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'toastEl';
+      t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._h);
+    t._h = setTimeout(()=>{ t.style.opacity = '0'; }, 1900);
+  }
+
+  // Message retention (per Khushi, 1 Aug): keep full chat history by default. Engineering
+  // should confirm this doesn't hurt performance at real message volumes; if it does, enable
+  // auto-deletion of messages older than MESSAGE_RETENTION_DAYS (a few weeks to a month).
+  // This is a static-data mockup, so there's no real volume to test against here — this flag
+  // is a placeholder for the backend team's actual perf-tested decision, not a final answer.
+  const MESSAGE_RETENTION_DAYS = null; // null = keep everything; set e.g. 30 to cap retention
+
+  function sendFile(){
+    const fileInput = document.getElementById('chatFileInput');
+    if(!fileInput.files || fileInput.files.length === 0) return;
+    const fname = fileInput.files[0].name;
+    const log = document.getElementById('chatlog');
+    const time = new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+    const div = document.createElement('div');
+    div.className = 'msg out';
+    div.innerHTML = '📎 ' + fname.replace(/</g,'&lt;') + '<span class="t">'+time+'</span>';
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    fileInput.value = '';
+  }
+
+  // Live chat send
+  function sendMsg(){
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+    const log = document.getElementById('chatlog');
+    const now = new Date();
+    const time = now.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+    const div = document.createElement('div');
+    div.className = 'msg out';
+    div.innerHTML = text.replace(/</g,'&lt;') + '<span class="t">'+time+'</span>';
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    input.value = '';
+    setTimeout(()=>{
+      const reply = document.createElement('div');
+      reply.className = 'msg in';
+      reply.innerHTML = 'Got it, thanks '+currentAthleteFirst+'!<span class="t">'+time+'</span>';
+      log.appendChild(reply);
+      log.scrollTop = log.scrollHeight;
+    }, 900);
+  }
+</script>
+</body>
+</html>
